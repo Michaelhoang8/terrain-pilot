@@ -30,6 +30,10 @@ The final local suite passes 36 Python and 15 Node tests; all 14 corruption chec
 
 ## Historical evidence and next hosted run
 
+The [third hosted run, 46342178918](https://github.com/Michaelhoang8/terrain-pilot/actions/runs/46342178918), passed all eight native scenarios, the real user-cancellation and hard-owner-loss lifecycle checks, all fourteen corruption checks, catalog publication, and all four core jobs. Its [unmodified artifact and metadata](../evidence/ci/46342178918/run.json) are retained. The subsequent browser test stopped because Playwright's dynamic predicate evaluation was blocked by the application's Content Security Policy. Browser completion is not claimed for this run.
+
+The test now waits using locator assertions: playback must advance the scrubber, and a newly selected UUID must expose its own enabled export link within the explicit 120-second completion bound. Application CSP, native code, and method identity remain unchanged. A full hosted run including this test correction remains pending.
+
 The original eight cases, three actual browser downloads, catalog and eleven screenshots keep their original method hashes. Their complete source snapshot is retained and freshly rechecked; no report is attributed to code that did not execute it. The current method and later native proof are separately identified in [validation](../evidence/validation.json).
 
 The workflow still runs all eight scenarios, real cancellation/owner-loss checks and the Chromium workflow on Ubuntu 24.04. At this correction's local handoff, a successful hosted rerun is pending. Local native evidence does not stand in for that result.

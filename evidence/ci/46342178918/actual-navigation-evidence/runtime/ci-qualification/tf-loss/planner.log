@@ -1,0 +1,43 @@
+[INFO] [1796006479.168496852] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796006479.169040832] [planner_server]: Creating
+[INFO] [1796006479.174866851] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796006479.175161274] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1796006480.655505024] [planner_server]: Configuring
+[INFO] [1796006480.655557773] [global_costmap.global_costmap]: Configuring
+[INFO] [1796006480.659100348] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1796006480.661236705] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1796006480.662178534] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1796006480.662198474] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1796006480.662361319] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796006480.671727544] [planner_server]: Created global planner plugin AStar of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1796006480.671750108] [planner_server]: Configuring plugin AStar of type NavfnPlanner
+[INFO] [1796006480.671898061] [planner_server]: Created global planner plugin Dijkstra of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1796006480.671905793] [planner_server]: Configuring plugin Dijkstra of type NavfnPlanner
+[INFO] [1796006480.672005012] [planner_server]: Planner Server has AStar Dijkstra  planners available.
+[INFO] [1796006480.672638666] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 384 X 384 at 0.050000 m/pix
+[INFO] [1796006481.090376519] [planner_server]: Activating
+[INFO] [1796006481.090426705] [global_costmap.global_costmap]: Activating
+[INFO] [1796006481.090433906] [global_costmap.global_costmap]: Checking transform
+[INFO] [1796006481.090576500] [global_costmap.global_costmap]: start
+[INFO] [1796006481.140689600] [planner_server]: Activating plugin Dijkstra of type NavfnPlanner
+[INFO] [1796006481.140713817] [planner_server]: Activating plugin AStar of type NavfnPlanner
+[INFO] [1796006488.030636142] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796006488.030712067] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1796006488.030759879] [planner_server]: Deactivating
+[INFO] [1796006488.030782944] [global_costmap.global_costmap]: Deactivating
+[INFO] [1796006488.090762533] [planner_server]: Deactivating plugin Dijkstra of type NavfnPlanner
+[INFO] [1796006488.090796834] [planner_server]: Deactivating plugin AStar of type NavfnPlanner
+[INFO] [1796006488.090815783] [planner_server]: Cleaning up
+[INFO] [1796006488.094221841] [global_costmap.global_costmap]: Cleaning up
+[INFO] [1796006488.095812078] [planner_server]: Cleaning up plugin Dijkstra of type NavfnPlanner
+[INFO] [1796006488.095941474] [planner_server]: Cleaning up plugin AStar of type NavfnPlanner
+[INFO] [1796006488.095971659] [planner_server]: Destroying plugin Dijkstra of type NavfnPlanner
+[INFO] [1796006488.095981764] [planner_server]: Destroying plugin AStar of type NavfnPlanner
+[INFO] [1796006488.099261344] [global_costmap.global_costmap]: Destroying
+[INFO] [1796006488.101090851] [planner_server]: Destroying

@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import signal
 import subprocess
 import sys
@@ -82,7 +83,7 @@ def main():
                 page.locator("#scrub").fill("0")
                 expect(page.locator("#sample-state")).to_contain_text("Sample 1 /")
                 page.locator("#play").click()
-                page.wait_for_function("document.querySelector('#scrub').value !== '0'")
+                expect(page.locator("#scrub")).not_to_have_value("0")
                 page.locator("#play").click()
                 expect(page.locator("#play")).to_have_text("Play")
                 checks.append(
@@ -119,12 +120,17 @@ def main():
                 page.locator("#planner").select_option("Dijkstra")
                 page.locator("#submit").click()
                 expect(page.locator("#settings")).not_to_be_visible()
-                page.wait_for_function(
-                    "() => { const a=document.querySelector('#export');return a.getAttribute('aria-disabled')==='false' && !a.href.includes('/tf-loss/') && !a.href.includes('/nominal-'); }",
-                    timeout=120000,
+                expect(page.locator("#runs")).to_have_value(
+                    re.compile(r"^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$")
                 )
                 run = page.locator("#runs").input_value()
                 assert len(run) == 36
+                expect(page.locator("#export")).to_have_attribute(
+                    "href", f"/api/runs/{run}/export", timeout=120000
+                )
+                expect(page.locator("#export")).to_have_attribute(
+                    "aria-disabled", "false", timeout=120000
+                )
                 expect(page.locator("#outcome")).to_have_text("succeeded")
                 expect(page.locator("#position")).to_contain_text("x ")
                 with page.expect_download() as download:

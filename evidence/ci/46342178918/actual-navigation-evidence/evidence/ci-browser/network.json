@@ -1,0 +1,47 @@
+[
+  {
+    "url": "http://127.0.0.1:34875/",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "url": "http://127.0.0.1:34875/web/style.css",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "url": "http://127.0.0.1:34875/web/app.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "url": "http://127.0.0.1:34875/web/fonts/monasans-MonaSans%5Bwdth%2Cwght%5D.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "url": "http://127.0.0.1:34875/web/fonts/michroma-Michroma-Regular.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "url": "http://127.0.0.1:34875/api/map",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34875/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34875/api/runs/nominal-astar",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34875/api/runs/nominal-dijkstra",
+    "status": 200,
+    "type": "fetch"
+  }
+]
