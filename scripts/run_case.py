@@ -22,6 +22,48 @@ IMAGE = "terrain-pilot-ros:jazzy-v1"
 LOADED_IDENTITY = identity()
 
 
+def container_command(run_id, bundle, output, image):
+    # Match Linux bind-directory ownership without adding capabilities or chmod.
+    # Windows Docker mounts do not expose a POSIX host UID/GID.
+    user = ["--user", f"{os.getuid()}:{os.getgid()}"] if os.name == "posix" else []
+    return [
+        "docker",
+        "run",
+        "--name",
+        "terrain-pilot-" + run_id,
+        "--label",
+        "io.terrain-pilot.owner=terrain-pilot",
+        "--label",
+        f"io.terrain-pilot.run={run_id}",
+        "--cpus",
+        "2",
+        "--memory",
+        "768m",
+        "--memory-swap",
+        "768m",
+        "--pids-limit",
+        "192",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,size=64m",
+        *user,
+        "--mount",
+        f"type=bind,src={bundle},dst=/app,readonly",
+        "--mount",
+        f"type=bind,src={output},dst=/output",
+        image,
+        "python3",
+        "-m",
+        "pilot.ros_run",
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scenario", default="nominal")
@@ -62,7 +104,6 @@ def main():
             or admitted["source_sha256"] != Map().sha256
         ):
             raise ValueError("Admitted source or method differs from current worker")
-    container = "terrain-pilot-" + run_id
     bundle = ROOT / ".runtime/bundles" / run_id
     bundle.mkdir(parents=True, exist_ok=False)
     for folder in ("pilot", "sources/nav2"):
@@ -97,41 +138,7 @@ def main():
 
         threading.Thread(target=watch, daemon=True).start()
     (output / "heartbeat").write_text("0", encoding="ascii")
-    command = [
-        "docker",
-        "run",
-        "--name",
-        container,
-        "--label",
-        "io.terrain-pilot.owner=terrain-pilot",
-        "--label",
-        f"io.terrain-pilot.run={run_id}",
-        "--cpus",
-        "2",
-        "--memory",
-        "768m",
-        "--memory-swap",
-        "768m",
-        "--pids-limit",
-        "192",
-        "--network",
-        "none",
-        "--read-only",
-        "--cap-drop",
-        "ALL",
-        "--security-opt",
-        "no-new-privileges",
-        "--tmpfs",
-        "/tmp:rw,size=64m",
-        "--mount",
-        f"type=bind,src={bundle},dst=/app,readonly",
-        "--mount",
-        f"type=bind,src={output},dst=/output",
-        metadata["Id"],
-        "python3",
-        "-m",
-        "pilot.ros_run",
-    ]
+    command = container_command(run_id, bundle, output, metadata["Id"])
     begun = time.monotonic()
     with (output / "runner.log").open("w", encoding="utf-8") as log:
         # The Docker CLI must not inherit the parent's liveness pipe. The
@@ -160,6 +167,7 @@ def main():
                         output / "container.json",
                         {
                             "image_id": owned["Image"],
+                            "execution_user": owned["Config"].get("User", ""),
                             "limits": {
                                 "memory": owned["HostConfig"]["Memory"],
                                 "memory_swap": owned["HostConfig"]["MemorySwap"],
@@ -172,7 +180,7 @@ def main():
                             "elapsed_s": time.monotonic() - begun,
                         },
                     )
-                    docker.call(["rm", container])
+                    docker.call(["rm", "terrain-pilot-" + run_id])
             finally:
                 docker.reap(process)
     if process.returncode != 0:

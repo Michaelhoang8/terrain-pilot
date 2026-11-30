@@ -7,6 +7,7 @@ import tempfile
 import time
 import unittest
 from unittest.mock import patch
+from scripts import run_case
 
 from pilot import docker
 from pilot.engine import Engine
@@ -31,6 +32,34 @@ def wait(predicate):
 
 
 class ProcessBounds(unittest.TestCase):
+    def test_linux_container_matches_host_user_without_relaxing_isolation(self):
+        with (
+            patch.object(run_case.os, "name", "posix"),
+            patch.object(run_case.os, "getuid", return_value=1001, create=True),
+            patch.object(run_case.os, "getgid", return_value=1002, create=True),
+        ):
+            command = run_case.container_command(
+                "test", "/source", "/output", "sha256:fixed"
+            )
+        self.assertEqual(command[command.index("--user") + 1], "1001:1002")
+        self.assertEqual(command[command.index("--cap-drop") + 1], "ALL")
+        self.assertIn("--read-only", command)
+        self.assertEqual(command[command.index("--network") + 1], "none")
+        self.assertEqual(
+            command[command.index("--security-opt") + 1], "no-new-privileges"
+        )
+        self.assertIn("type=bind,src=/source,dst=/app,readonly", command)
+        self.assertLess(command.index("--user"), command.index("sha256:fixed"))
+
+    def test_windows_container_does_not_invent_posix_host_identity(self):
+        with patch.object(run_case.os, "name", "nt"):
+            command = run_case.container_command(
+                "test", "/source", "/output", "sha256:fixed"
+            )
+        self.assertNotIn("--user", command)
+        self.assertEqual(command[command.index("--memory") + 1], "768m")
+        self.assertEqual(command[command.index("--cpus") + 1], "2")
+
     def test_actual_stalled_docker_control_call_times_out(self):
         real_run = subprocess.run
         recorded = []

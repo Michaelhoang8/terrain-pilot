@@ -36,11 +36,15 @@ The Dockerfile pins the official ROS base digest and four Nav2 package versions.
 
 Each run owns one container: **2 CPU, 768 MiB RAM/swap cap, 192 PIDs, no network, no published ports, read-only root/source**, with only its output directory writable. No existing Docker networks, volumes, contexts, devices or robot addresses are used.
 
+On Linux, the container runs as the invoking user's UID:GID so it can write the owned output directory without added capabilities or relaxed permissions. The optional isolated ownership proof uses its own short-lived tmpfs volume; normal runs use only the two stated bind mounts.
+
 ## Qualification
 
 Eight real cases cover both nominal planners, a one-second progress allowance, actuator stall followed by a fresh plan/action, TF/odometry withholding, action cancellation, supervisor deadline and blocked goal. The TF-loss case actually produced a progress-checker abort (`105`); it is not labeled a transform-specific error. Recovery removes the authored stall and starts new actions; it is not an untested Nav2 behavior-tree recovery claim.
 
-[Qualification results](evidence/qualification.json) bind each case to its source, image, parameters and method. [Lifecycle evidence](evidence/lifecycle.json) records real HTTP cancellation, hard owner termination, parent-pipe/heartbeat recovery and restart publication rules. [Corruption checks](evidence/corruption.json) reject 14 altered receipts, including impossible motion that passes structural checks alone. The retained qualification contains 4,738 plant samples; the three browser-created runs add independently reconciled successful/cancelled executions. The local suites pass 25 Python and 15 Node tests.
+[Qualification results](evidence/qualification.json) bind each case to its source, image, parameters and method. [Lifecycle evidence](evidence/lifecycle.json) records real HTTP cancellation, hard owner termination, parent-pipe/heartbeat recovery and restart publication rules. [Corruption checks](evidence/corruption.json) reject 14 altered receipts, including impossible motion that passes structural checks alone. The retained qualification contains 4,738 plant samples; the three browser-created runs add independently reconciled successful/cancelled executions. The local suites pass 30 Python and 15 Node tests.
+
+The first hosted Linux native run exposed an output-directory ownership error before ROS started. [CI diagnosis and follow-up](docs/CI.md) preserves that failure and distinguishes the new non-root native proof from the eight earlier Windows-hosted qualification runs. Their reports, catalog and screenshots retain the original method identity; an exact source snapshot makes them independently verifiable after the launcher fix.
 
 ```sh
 python -m unittest discover -s tests -v

@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 
 import numpy as np
 from PIL import Image
@@ -20,18 +21,8 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def verify(directory):
-    report_raw = (directory / "report.json").read_bytes()
-    report = json.loads(report_raw)
-    event_raw = (directory / "events.jsonl").read_bytes()
-    events = [json.loads(line) for line in event_raw.splitlines()]
-    commands = [
-        event["detail"] for event in events if event["type"] == "cmd_vel_received"
-    ]
-    admitted = json.loads((directory / "request.json").read_bytes())
-    assert report["request"] == admitted["request"]
-    assert report["run_id"] == admitted["run_id"]
-    assert report["implementation"] == admitted["implementation"]
+def verify_method(method):
+    """Validate current or explicitly retained historical source, never relabel it."""
     expected_files = {
         "pilot/contract.py",
         "pilot/map.py",
@@ -46,14 +37,41 @@ def verify(directory):
         "container/Dockerfile",
         "container/nav2.yaml",
     }
-    files = report["implementation"]["files"]
+    files = method["files"]
     assert set(files) == expected_files
-    for name, digest in files.items():
-        assert sha((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == digest, name
     canonical = json.dumps(
         files, sort_keys=True, separators=(",", ":"), ensure_ascii=False
     ).encode()
-    assert sha(canonical) == report["implementation"]["sha256"]
+    assert re.fullmatch(r"[0-9a-f]{64}", method["sha256"])
+    assert sha(canonical) == method["sha256"]
+    source_root = ROOT
+    if any(
+        sha((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) != digest
+        for name, digest in files.items()
+    ):
+        source_root = ROOT / "evidence/method-snapshots" / method["sha256"]
+        snapshot = json.loads((source_root / "snapshot.json").read_bytes())
+        assert snapshot["method"] == method
+    for name, digest in files.items():
+        assert (
+            sha((source_root / name).read_bytes().replace(b"\r\n", b"\n")) == digest
+        ), name
+    return source_root.relative_to(ROOT).as_posix()
+
+
+def verify(directory):
+    report_raw = (directory / "report.json").read_bytes()
+    report = json.loads(report_raw)
+    event_raw = (directory / "events.jsonl").read_bytes()
+    events = [json.loads(line) for line in event_raw.splitlines()]
+    commands = [
+        event["detail"] for event in events if event["type"] == "cmd_vel_received"
+    ]
+    admitted = json.loads((directory / "request.json").read_bytes())
+    assert report["request"] == admitted["request"]
+    assert report["run_id"] == admitted["run_id"]
+    assert report["implementation"] == admitted["implementation"]
+    method_source = verify_method(report["implementation"])
     source = ROOT / "sources/nav2/tb3_sandbox.pgm"
     assert (
         sha(source.read_bytes()) == report["source_sha256"] == admitted["source_sha256"]
@@ -218,6 +236,8 @@ def verify(directory):
         "outcome": report["outcome"],
         "source_sha256": report["source_sha256"],
         "report_sha256": sha(report_raw),
+        "method_source": method_source,
+        "verifier_sha256_lf": sha(Path(__file__).read_bytes().replace(b"\r\n", b"\n")),
         "samples": len(samples),
         "events": len(events),
         "action_results": actual_results,

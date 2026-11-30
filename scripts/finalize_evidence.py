@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pilot.contract import identity, now, write_json
 from pilot.engine import validate_report
+from scripts.verify_reference import verify_method
 
 
 def sha(raw):
@@ -39,16 +40,33 @@ def main():
         report, raw, _ = validate_report(directory, admitted)
         reference = json.loads((directory / "reference.json").read_bytes())
         assert sha(raw) == item["report_sha256"] == reference["report_sha256"]
-        assert report["implementation"] == identity()
+        method_source = verify_method(report["implementation"])
         results.append(
             {
                 "id": item["id"],
                 "outcome": report["outcome"],
                 "samples": len(report["samples"]),
                 "goal_error_m": report["goal_error_m"],
+                "method_sha256": report["implementation"]["sha256"],
+                "method_source": method_source,
                 "reference": reference,
             }
         )
+    proof_directory = ROOT / "evidence/linux-user-proof"
+    proof = json.loads((proof_directory / "proof.json").read_bytes())
+    assert proof["implementation"] == identity()
+    assert proof["driver_sha256_lf"] == sha(
+        (ROOT / "scripts/linux_user_driver.py").read_bytes().replace(b"\r\n", b"\n")
+    )
+    admitted = json.loads((proof_directory / "request.json").read_bytes())
+    proof_report, proof_raw, _ = validate_report(proof_directory, admitted)
+    assert proof_report["implementation"] == proof["implementation"]
+    assert proof["reference"]["report_sha256"] == sha(proof_raw)
+    assert proof_report["outcome"] == "succeeded"
+    assert (
+        json.loads((proof_directory / "container.json").read_bytes())["execution_user"]
+        == "1001:1001"
+    )
     browser = ROOT / "evidence/browser-session.json"
     if browser.exists():
         session = json.loads(browser.read_bytes())
@@ -88,16 +106,17 @@ def main():
         ROOT / "evidence/validation.json",
         {
             "checked_utc": now(),
-            "method": identity(),
+            "current_implementation": identity(),
             "retained_cases": results,
             "checks": {
-                "python_tests": 25,
+                "python_tests": 30,
                 "node_tests": 15,
                 "corruption_mutations": 14,
                 "actual_ros_scenarios": 8,
+                "new_nonroot_native_proof": "evidence/linux-user-proof/proof.json",
                 "actual_http_cancel_and_hard_owner_loss": "passed",
             },
-            "scope": "Windows host plus actual pinned Linux ROS container. Hosted workflow authored; execution/recording claims require separate completed CI evidence.",
+            "scope": "Eight historical Windows-hosted Linux ROS cases plus a separate current-method UID 1001 native proof. Original hosted run 46338521248 failed before ROS because of Linux output ownership; corrected full hosted rerun pending.",
             "browser": "Parent CUA evidence retained separately"
             if browser.exists()
             else "Final parent CUA review pending",
@@ -121,7 +140,13 @@ def main():
             name.startswith(("sources/nav2/", "web/fonts/"))
             and not name.endswith(("manifest.json", "provenance.json"))
             or path.suffix in (".png", ".jpg", ".mp4", ".webm")
-            or name.startswith("evidence/ci/")
+            or name.startswith(
+                (
+                    "evidence/ci/",
+                    "evidence/method-snapshots/",
+                    "evidence/linux-user-proof/",
+                )
+            )
         )
         value = raw if exact else raw.replace(b"\r\n", b"\n")
         inventory.append(

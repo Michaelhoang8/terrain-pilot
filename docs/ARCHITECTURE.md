@@ -12,6 +12,8 @@ HTTP request → queued ledger → running/immutable source bundle
 
 The method inventory binds ROS configuration, plant/map code, host worker/store/ownership, bounded Docker control, runner, numerical gate and Dockerfile. Loaded-process snapshots reject disk changes before admission and publication. The runner copies the exact admitted method bytes into a read-only whitelist bundle, along with verified publisher assets. UI/CSS and browser test source are outside the numerical method inventory and have separate evidence hashes.
 
+POSIX launches explicitly pass the host UID:GID to Docker. Output ownership therefore follows the directory's actual owner; the container does not gain capabilities to bypass it. Windows launches retain Docker Desktop's bind-mount behavior. New runs always bind the loaded current method. Review of historical receipts may resolve a complete hash-bound source snapshot; that path does not authorize a new run with obsolete code.
+
 ## Plant and geometry
 
 The publisher PGM is 384×384, resolution 0.05 m, origin (-10,-10,0). Top-to-bottom raster rows are flipped into ROS bottom-to-top cells. Occupancy follows the original negate/free/occupied thresholds. Unknown cells and map boundaries are blocked.
