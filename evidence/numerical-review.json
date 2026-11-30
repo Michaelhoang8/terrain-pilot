@@ -1,0 +1,37 @@
+{
+  "reviewed_at_utc": "2026-11-30T01:42:38.658505+00:00",
+  "reviewer": "Independent analytics-engineering peer",
+  "scope": "Bounded source review plus temporary pure numerical probes. No browser, service, container, ROS lifecycle, or retained-case oracle execution by this reviewer.",
+  "findings": [
+    {
+      "finding": "Near-zero angular velocities caused cancellation in differences of trigonometric values, giving 6.862633794568751e-9 m displacement error in a threshold-adjacent probe.",
+      "resolution": "Replaced with midpoint-heading/sinc displacement and explicit zero-turn limit; source reread and exact original 27 probes pass."
+    }
+  ],
+  "checks": {
+    "brute_force_rectangle_clearance": {
+      "cases": 250,
+      "seed": 4417,
+      "maximum_error_m": 1.609823385706477e-15,
+      "method": "Every non-free PGM-derived cell rectangle, independently vectorized; includes map-edge distances and 0.6 m cap."
+    },
+    "small_turn_recheck": {
+      "cases": 27,
+      "maximum_error_m": 0,
+      "method": "Direct midpoint/sinc expected values over velocities -0.5/0/0.5 and angular rates including \u00b11e-9, \u00b11e-8, zero, \u00b10.1 and \u00b12; source inspection plus reviewer execution, not an independent ROS replay."
+    }
+  },
+  "source_review": [
+    "PGM raster orientation and ROS trinary occupied/free/unknown thresholds match the pinned profile.",
+    "Rectangle clearance includes blocked/unknown cells and outside-map boundaries.",
+    "The circular-footprint sweep subtracts half the maximum arc-length sample gap, using the distance function\u2019s 1-Lipschitz bound. This is a conservative authored plant guard, not physical robot validation.",
+    "Command age is based on actual monotonic reception time; oracle binds each applied command to the latest preceding received-command event.",
+    "The independent retained-case verifier uses separate Simpson quadrature and vectorized rectangle distances, with explicit \u00b13 m qualification bounds. It does not reimplement NavFn or certify hardware."
+  ],
+  "source_sha256_lf": {
+    "pilot/map.py": "cc4c7703e8608a2346256291bcf4289b849122175dca40697456dcd476cb7eaf",
+    "pilot/geometry.py": "e83f1c3561e18706c488128507036f2108fa8ae04dcba3fba8a8842242633074",
+    "pilot/ros_run.py": "4b256975243ad338a0d5ce665cae81724a2142501a079ace45d06bbc8f582d5b",
+    "scripts/verify_reference.py": "8c033d6af51e924bfdc6ab72c6177be8600d4b2226386d344e5c3f2219d1d074"
+  }
+}

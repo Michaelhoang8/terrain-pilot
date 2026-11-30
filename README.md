@@ -1,66 +1,111 @@
 # Terrain Pilot
 
-A browser-based robotics planning lab with weighted terrain, square-footprint obstacle clearance, deterministic A* and Dijkstra searches, and replayable expansion traces.
+A ROS 2 navigation qualification workbench. Actual Nav2 planner and controller processes exchange actions, transforms, odometry and velocity commands with an authored, bounded differential-drive simulation. The map comes from the Nav2 project; recorded execution evidence drives the map and timeline.
 
-![Terrain Pilot](docs/planner.png)
+The project is based on the responsibilities in Amazon's [Robotics Software Development Engineer, Toronto](https://amazon.jobs/en/jobs/10421261/robotics-software-development-engineer) posting. [Job evidence](docs/job-source.json) separates the implemented scope from the employer's broader production work.
 
-## Run
+## What runs
+
+- NavFn A* and Dijkstra plugins provide real `ComputePathToPose` results.
+- Regulated Pure Pursuit executes real `FollowPath` actions. The authored plant publishes `/map`, `/odom`, `map → odom → base_link` transforms and receives `/cmd_vel`.
+- A serial executor admits at most two jobs, pins source and implementation bytes, and publishes a terminal report only after native cleanup and independent numerical reconciliation.
+- The workbench compares planned paths, replays measured pose/velocity samples, inspects lifecycle/action events and exports the exact retained evidence.
+
+**Simulation boundary:** motion is an authored ideal circular unicycle with perfect odometry. The publisher map is a simulation fixture, not real robot recordings. No perception, SLAM, physics simulator, physical robot, remote robot connection, real-time guarantee or safety certification is claimed.
+
+## Run locally
+
+Python 3.12+ and Node 22+ support the review/tests. Docker Desktop or Docker Engine is required only to execute new ROS cases; retained studies can be inspected without Docker.
 
 ```sh
-python run.py
+python -m venv .venv
+# Activate .venv for your shell.
+python -m pip install -r requirements-lock.txt
+python run.py --port 8919
 ```
 
-Open http://127.0.0.1:8000/. Python 3.10+ serves four static assets on loopback; all planning happens in the browser. Use `--port 8831` for another port. No runtime packages, external assets, or robot hardware are required.
+Open `http://127.0.0.1:8919/`. The original weighted-grid planner remains available at `/legacy`, with its algorithm and tests preserved. [Legacy documentation](docs/LEGACY.md) describes its different discrete footprint model.
 
-## Interface
-
-The map is the main workspace, with terrain brushes, undo/redo, and search playback beside it. Planning controls sit above the map; coordinate editing, route comparisons, and file tools open separately. The canvas scales for narrow screens and high-density displays.
-
-Obstacle bevels distinguish blocked cells from traversable terrain. Completed routes have a light outline and direction chevrons, while search playback rings the most recently expanded cell. A brief recalculation fade respects reduced-motion preferences; route costs and exports remain unchanged.
-
-## Explore
-
-- Compare A* and Dijkstra on warehouse aisles, expensive terrain, a narrow passage, or an open field.
-- Paint obstacles and terrain weights, or move the start and goal. Use a pointer, keyboard arrows plus Enter, or explicit row/column controls.
-- Undo and redo up to 100 map edits. One continuous pointer stroke forms one undo entry.
-- Select a 1 × 1, 3 × 3, or 5 × 5 axis-aligned square footprint. Obstacle dilation and map boundaries exclude centers where that footprint cannot fit.
-- Enable diagonal movement without cutting blocked corners.
-- Replay, pause, step, and scrub the expansion history. Reduced-motion preferences skip automatic replay; manual stepping remains available.
-- Save/open map JSON, export a route CSV, and download both planners' results and traces. Editing invalidates previous results and exports. Route exports are enabled at the completed replay position.
-
-The default warehouse example gives both algorithms a route cost of 30. A* expands 31 cells; Dijkstra expands 342. These are deterministic counts for this example, not a claim about all maps. Runtime figures are single browser measurements, not rigorous benchmarks.
-
-## Planning model
-
-Cells are integers: `0` is an obstacle and `1–9` are traversable terrain weights. A move costs the **destination** cell weight, multiplied by √2 for diagonals. The starting cell has no entry cost. This makes the weighted graph potentially asymmetric even though neighboring geometry is symmetric.
-
-A* uses Manhattan distance for four-neighbor movement and octile distance for eight-neighbor movement. Terrain weights are at least one, so these heuristics are admissible and consistent. Dijkstra uses zero heuristic. Both use a binary heap, stable tie-breaking, stale-entry rejection, and a closed set. Tests compare their costs against Bellman–Ford.
-
-Clearance is discrete square dilation, including exclusion near map edges. It is not a Euclidean distance field or Nav2's exponential inflation layer. Terrain cost is sampled at the robot's center, not averaged over the footprint. This model has no robot rotation, acceleration, steering constraints, dynamic obstacles, continuous collision checking, localization, or real-world safety guarantees.
-
-## Files and architecture
-
-- `core.js`: strict map validation, footprint exclusion, neighbor generation, heap search, trace recording, and path ledger validation.
-- `app.js`: canvas drawing, accessible coordinate editing, undo/redo, replay, comparisons, and downloads.
-- `run.py`: explicit asset allowlist, loopback binding, Host checks, and security headers.
-
-Map JSON contains exactly `width`, `height`, `cells`, `start`, `goal`, `diagonal`, and `clearance`. Dimensions are 3–40 cells; cells are row-major, and start/goal are zero-based cell indices. Clearance is 0, 1, or 2. A blocked endpoint is a reported planning outcome rather than a malformed file. Import files are limited to 32 KB.
-
-## Verification
+Before submitting a new ROS run:
 
 ```sh
+docker build -f container/Dockerfile -t terrain-pilot-ros:jazzy-v1 .
+```
+
+The Dockerfile pins the official ROS base digest and four Nav2 package versions. Execution resolves the local image to its immutable ID. If a pinned upstream package becomes unavailable, the build fails; it does not silently select a newer version.
+
+Each run owns one container: **2 CPU, 768 MiB RAM/swap cap, 192 PIDs, no network, no published ports, read-only root/source**, with only its output directory writable. No existing Docker networks, volumes, contexts, devices or robot addresses are used.
+
+## Qualification
+
+Eight real cases cover both nominal planners, a one-second progress allowance, actuator stall followed by a fresh plan/action, TF/odometry withholding, action cancellation, supervisor deadline and blocked goal. The TF-loss case actually produced a progress-checker abort (`105`); it is not labeled a transform-specific error. Recovery removes the authored stall and starts new actions; it is not an untested Nav2 behavior-tree recovery claim.
+
+[Qualification results](evidence/qualification.json) bind each case to its source, image, parameters and method. [Lifecycle evidence](evidence/lifecycle.json) records real HTTP cancellation, hard owner termination, parent-pipe/heartbeat recovery and restart publication rules. [Corruption checks](evidence/corruption.json) reject 14 altered receipts, including impossible motion that passes structural checks alone. The retained qualification contains 4,738 plant samples; the three browser-created runs add independently reconciled successful/cancelled executions. The local suites pass 25 Python and 15 Node tests.
+
+```sh
+python -m unittest discover -s tests -v
 node --test
 npm run check
-python -m unittest discover -s tests -v
+python scripts/verify_reference.py studies/qualified/nominal-astar
+# New isolated executions; choose an empty output directory.
+python scripts/qualify.py --output runtime/new-qualification
+python scripts/verify_lifecycle.py --output runtime/new-lifecycle
 ```
 
-Node.js 22+ is needed for tests; no npm install is required. Ten JavaScript tests cover Manhattan/octile distances, terrain detours, corner restrictions, footprint dilation, narrow passages, 100 seeded weighted-map comparisons with Bellman–Ford, heuristic consistency, deterministic traces, malformed inputs, legal route ledgers, and input immutability. One Python test verifies static assets, blocked filesystem routes, Host rejection, and HEAD responses. CI runs on Linux and Windows.
+The independent oracle imports no application helpers. It decodes the original PGM with Pillow, uses NumPy rectangle distances, integrates motion with Simpson quadrature, and binds applied commands to recorded receipt times. It does not reimplement NavFn or validate a physical robot. Timing is a single observed host execution per case, not a benchmark distribution.
 
-Browser checks cover clearance changes, obstacle editing, undo, replay/pause/step/scrubbing, and exported route coordinates and cost.
+Cross-platform core checks and an actual Linux ROS/browser workflow are authored in [CI](.github/workflows/test.yml). Hosted execution status and recordings are reported only after a completed run; local tests are not described as hosted results.
 
-## References
+## Running workbench
 
-- [Red Blob Games: introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
-- [Nav2: costmap concepts](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/costmap_2d/)
+All eleven images are actual application screenshots. [Browser workflow and capture chronology](evidence/browser-session.json), [download/SQLite reconciliation](evidence/browser-export-verification.json) and the [image manifest](docs/screenshots/manifest.json) distinguish observed UI actions from numerical verification. The eight earlier desktop views precede small presentation corrections; the final mobile, legacy and cancellation-feedback views follow them.
 
-The implementation is standalone and does not use ROS or Nav2.
+Retained NavFn A* result: 1,057 recorded samples over 21.15 seconds on the original Nav2 simulation map.
+
+![Retained NavFn A* result: 1,057 recorded samples over 21.15 seconds on the original Nav2 simulation map.](docs/screenshots/overview.jpg)
+
+The retained A* execution with the alternative NavFn Dijkstra plan overlaid; planned paths and recorded motion remain distinct.
+
+![The retained A* execution with the alternative NavFn Dijkstra plan overlaid; planned paths and recorded motion remain distinct.](docs/screenshots/comparison.jpg)
+
+Actual configuration drawer with Nominal and Dijkstra selected before the browser-created execution.
+
+![Actual configuration drawer with Nominal and Dijkstra selected before the browser-created execution.](docs/screenshots/configure.jpg)
+
+Source inspector for the browser-created Dijkstra run, including exact map, method, provider image and UTC identities.
+
+![Source inspector for the browser-created Dijkstra run, including exact map, method, provider image and UTC identities.](docs/screenshots/source.jpg)
+
+The browser-created Dijkstra run succeeded with 975 samples over 19.51 seconds; its downloaded evidence is independently reconciled.
+
+![The browser-created Dijkstra run succeeded with 975 samples over 19.51 seconds; its downloaded evidence is independently reconciled.](docs/screenshots/browser-run.jpg)
+
+Observed stall/recovery: first action aborts with progress error 105; a new plan and second action succeed after the authored stall is removed.
+
+![Observed stall/recovery: first action aborts with progress error 105; a new plan and second action succeed after the authored stall is removed.](docs/screenshots/recovery.jpg)
+
+The TF-loss event selected at 4.47 seconds (sample 224 of 451), showing withheld transforms/odometry and the observed progress abort.
+
+![The TF-loss event selected at 4.47 seconds (sample 224 of 451), showing withheld transforms/odometry and the observed progress abort.](docs/screenshots/tf-loss.jpg)
+
+First actual browser cancellation: 740 samples, 317 evidence events, action status 5 and 1.592 m remaining goal distance.
+
+![First actual browser cancellation: 740 samples, 317 evidence events, action status 5 and 1.592 m remaining goal distance.](docs/screenshots/cancellation.jpg)
+
+390 by 844 requested viewport, 375 px document without overflow; the browser-created Dijkstra result is identified by its Local short ID.
+
+![390 by 844 requested viewport, 375 px document without overflow; the browser-created Dijkstra result is identified by its Local short ID.](docs/screenshots/mobile.jpg)
+
+Original grid planner in its dark custom-font view: Slow terrain, Dijkstra, 1 by 1 footprint and diagonal moves; 268 expansions, 21 moves, cost 24.728.
+
+![Original grid planner in its dark custom-font view: Slow terrain, Dijkstra, 1 by 1 footprint and diagonal moves; 268 expansions, 21 moves, cost 24.728.](docs/screenshots/legacy.jpg)
+
+Second actual browser cancellation with the configuration drawer left open: terminal feedback confirms verified cancelled evidence.
+
+![Second actual browser cancellation with the configuration drawer left open: terminal feedback confirms verified cancelled evidence.](docs/screenshots/cancellation-feedback.jpg)
+
+## Engineering notes
+
+[Architecture and protocol](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT-MODEL.md) · [Source provenance](docs/PROVENANCE.md) · [Interview guide](docs/INTERVIEW.md)
+
+Original code is MIT licensed. Nav2 source assets retain their publisher Apache 2.0 terms; Michroma and Mona Sans retain their SIL Open Font Licenses. See [third-party attribution](THIRD_PARTY.md).

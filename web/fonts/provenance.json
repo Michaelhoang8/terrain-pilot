@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/google/fonts",
+  "commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+  "license": "SIL Open Font License; exact family notices retained",
+  "files": [
+    {
+      "file": "michroma-Michroma-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/michroma/Michroma-Regular.ttf",
+      "bytes": 64344,
+      "sha256": "b62301163788bc5b7f8fcac0b74b184e34e1827e577b499ecb724da065098f87"
+    },
+    {
+      "file": "michroma-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/michroma/OFL.txt",
+      "bytes": 4395,
+      "sha256": "33c39ce59a45bfb0dae3280e98bdb46be59d6d68efc62d4dc5fae90a26d2f393"
+    },
+    {
+      "file": "monasans-MonaSans-Italic[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/monasans/MonaSans-Italic%5Bwdth%2Cwght%5D.ttf",
+      "bytes": 360440,
+      "sha256": "31e7df54477a3cd46677356ada1d2806bcb4c0dbe3b32987783a74a139d8d064"
+    },
+    {
+      "file": "monasans-MonaSans[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/monasans/MonaSans%5Bwdth%2Cwght%5D.ttf",
+      "bytes": 349140,
+      "sha256": "fd6e79634b5ae804a45aac7e2e3c2a325b41291fba59034f4732b0135b8475b3"
+    },
+    {
+      "file": "monasans-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/monasans/OFL.txt",
+      "bytes": 4419,
+      "sha256": "9261dcb61fb5e3c587d50d7a9fdae12bc7422d8822d7ac06b8f34550479575de"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "employer": "Amazon Development Centre Canada ULC",
+  "title": "Robotics - Software Development Engineer",
+  "job_id": "10421261",
+  "location": "Toronto, Ontario, Canada",
+  "url": "https://amazon.jobs/en/jobs/10421261/robotics-software-development-engineer",
+  "verified_utc": "2026-11-30",
+  "verification": "Full primary employer page retrieved with Apply now link. Original publication date not established; no minimum years in listed basic qualifications. No applicant eligibility claim.",
+  "summary": "Develop and test software for robotics and material-handling systems, using maintainable code, algorithms, reviews, documentation and CI. Preferred experience includes Linux, ROS/ROS 2, navigation and path planning.",
+  "project_mapping": [
+    "Actual ROS 2 middleware and navigation action integration",
+    "Bounded planner/controller simulation and failure qualification",
+    "Independent numerical and lifecycle checks with documented limitations"
+  ],
+  "outside_scope": [
+    "Physical robot or fulfillment-center deployment",
+    "Cloud-scale resilience, production on-call and AI productivity claims"
+  ]
+}

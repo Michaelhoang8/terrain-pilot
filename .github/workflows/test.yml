@@ -1,29 +1,60 @@
-name: Tests
+name: Navigation qualification
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  verify:
+  core:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        node: ['22', '24']
-        include:
-          - os: windows-latest
-            node: '24'
+        os: [ubuntu-24.04, windows-2025]
+        python: ['3.12', '3.13']
     env:
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m unittest discover -s tests -v
+      - run: node --test
+      - run: npm run check
+      - run: python scripts/verify_reference.py studies/qualified/nominal-astar
+      - run: python scripts/verify_mutations.py studies/qualified/nominal-astar --output evidence/ci-corruption.json
+  middleware:
+    name: Actual ROS 2 actions and browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: node --test
-      - run: npm run check
-      - run: python -m unittest discover -s tests -v
+      - run: python -m pip install -r requirements-lock.txt playwright==1.58.0
+      - run: python -m playwright install --with-deps chromium
+      - run: docker build -f container/Dockerfile -t terrain-pilot-ros:jazzy-v1 .
+      - run: python scripts/qualify.py --output runtime/ci-qualification
+      - run: python scripts/verify_lifecycle.py --output runtime/ci-lifecycle
+      - run: python scripts/verify_mutations.py runtime/ci-qualification/nominal-astar --output evidence/ci-corruption.json
+      - run: python scripts/publish_studies.py --source runtime/ci-qualification --destination runtime/ci-retained
+      - run: python scripts/verify_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-navigation-evidence
+          include-hidden-files: true
+          path: |
+            runtime/ci-qualification/
+            runtime/ci-lifecycle/
+            evidence/ci-browser/
+            evidence/ci-corruption.json
+            studies/catalog.json
+          retention-days: 14

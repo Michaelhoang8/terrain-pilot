@@ -1,0 +1,176 @@
+{
+  "schema": "terrain-browser-session/v1",
+  "recorded_utc": "2026-11-30T01:57:34.974757+00:00",
+  "observer": "Root agent using actual CUA browser interactions on loopback port 8919",
+  "scope": "Actual local browser actions and JPEG screenshots; no local recording or physical robot execution claim. Hosted Chromium recording remains authored until CI executes.",
+  "method_sha256": "1152808f1e6722913f29e406b9f8e54992458a28cb8baad65b4b55df7700780d",
+  "chronology": "All captures use the final midpoint/sinc motion method and regenerated catalog. Eight desktop captures precede a presentation-only correction to terminal cancellation feedback and distinct local-run labels. Mobile, legacy and cancellation-feedback follow that correction, constrained mobile select sizing and four repaired legacy text separators. No navigation or report bytes changed during these UI corrections.",
+  "checks": [
+    "Actual new nominal Dijkstra execution succeeded; exact native attachment downloaded and independently reconciled against SQLite, source report/events and motion oracle.",
+    "Playback advanced from 0.03 to 13.35 seconds and paused. Scrubbing index 500 selected displayed sample 501 at 10.03 seconds.",
+    "Stall/recovery inspection showed first action abort 105 after 5.00 seconds and second action succeed after 16.44 seconds.",
+    "TF fault event at 4.47 seconds selected sample 224 of 451, with withheld TF/odometry; observed abort 105 remained correctly labeled.",
+    "Actual cancellation b7cc006e-cb12-42bb-bf62-b7e434d72dde exported status-5 terminal evidence.",
+    "Follow-up actual cancellation a1b40629-7d88-48da-8c24-f98a0308278f with modal open changed feedback to Terminal evidence verified: cancelled.",
+    "Local short-ID label distinguishes newly created runs from retained catalog entries.",
+    "Legacy Slow terrain/Dijkstra/1 by 1/diagonal workflow produced 268 expansions, 21 moves and cost 24.728 with repaired separators."
+  ],
+  "mobile": {
+    "requested_viewport": [
+      390,
+      844
+    ],
+    "document_client_width": 375,
+    "document_scroll_width": 375,
+    "select_left": 108,
+    "select_right": 359,
+    "select_width": 251,
+    "selected_run": "91673436-c504-4318-9e94-ee4651304d06"
+  },
+  "fonts": {
+    "display": "Michroma",
+    "body": "Mona Sans",
+    "locally_bundled": true,
+    "root_observed_display_loaded": true
+  },
+  "console": {
+    "main_warnings": [],
+    "main_errors": [],
+    "mobile_warnings": [],
+    "mobile_errors": [],
+    "legacy_warnings": [],
+    "legacy_errors": []
+  },
+  "independent_download_report": "evidence/browser-export-verification.json",
+  "numerical_reports": [
+    "evidence/browser-run-reference.json",
+    "evidence/browser-cancelled-reference.json",
+    "evidence/browser-cancelled-followup-reference.json"
+  ],
+  "captures": [
+    {
+      "file": "overview.jpg",
+      "description": "Retained NavFn A* result: 1,057 recorded samples over 21.15 seconds on the original Nav2 simulation map.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:47:54.508434+00:00",
+      "ui_version": "before presentation-only follow-up",
+      "ui_sha256_lf": {
+        "web/app.js": "0b73e7d25b9022b370e3d6325132fb907c438709507d8b0e479f81be43d1e680",
+        "web/style.css": "5b4d1e96d51efc21818eee2354375c89276addfc3f8d73ab9bfb67fe1707e603"
+      }
+    },
+    {
+      "file": "comparison.jpg",
+      "description": "The retained A* execution with the alternative NavFn Dijkstra plan overlaid; planned paths and recorded motion remain distinct.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:48:07.212119+00:00",
+      "ui_version": "before presentation-only follow-up",
+      "ui_sha256_lf": {
+        "web/app.js": "0b73e7d25b9022b370e3d6325132fb907c438709507d8b0e479f81be43d1e680",
+        "web/style.css": "5b4d1e96d51efc21818eee2354375c89276addfc3f8d73ab9bfb67fe1707e603"
+      }
+    },
+    {
+      "file": "configure.jpg",
+      "description": "Actual configuration drawer with Nominal and Dijkstra selected before the browser-created execution.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:48:16.146120+00:00",
+      "ui_version": "before presentation-only follow-up",
+      "ui_sha256_lf": {
+        "web/app.js": "0b73e7d25b9022b370e3d6325132fb907c438709507d8b0e479f81be43d1e680",
+        "web/style.css": "5b4d1e96d51efc21818eee2354375c89276addfc3f8d73ab9bfb67fe1707e603"
+      }
+    },
+    {
+      "file": "source.jpg",
+      "description": "Source inspector for the browser-created Dijkstra run, including exact map, method, provider image and UTC identities.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:49:00.144554+00:00",
+      "ui_version": "before presentation-only follow-up",
+      "ui_sha256_lf": {
+        "web/app.js": "0b73e7d25b9022b370e3d6325132fb907c438709507d8b0e479f81be43d1e680",
+        "web/style.css": "5b4d1e96d51efc21818eee2354375c89276addfc3f8d73ab9bfb67fe1707e603"
+      }
+    },
+    {
+      "file": "browser-run.jpg",
+      "description": "The browser-created Dijkstra run succeeded with 975 samples over 19.51 seconds; its downloaded evidence is independently reconciled.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:49:38.631846+00:00",
+      "ui_version": "before presentation-only follow-up",
+      "ui_sha256_lf": {
+        "web/app.js": "0b73e7d25b9022b370e3d6325132fb907c438709507d8b0e479f81be43d1e680",
+        "web/style.css": "5b4d1e96d51efc21818eee2354375c89276addfc3f8d73ab9bfb67fe1707e603"
+      }
+    },
+    {
+      "file": "recovery.jpg",
+      "description": "Observed stall/recovery: first action aborts with progress error 105; a new plan and second action succeed after the authored stall is removed.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:49:50.656434+00:00",
+      "ui_version": "before presentation-only follow-up",
+      "ui_sha256_lf": {
+        "web/app.js": "0b73e7d25b9022b370e3d6325132fb907c438709507d8b0e479f81be43d1e680",
+        "web/style.css": "5b4d1e96d51efc21818eee2354375c89276addfc3f8d73ab9bfb67fe1707e603"
+      }
+    },
+    {
+      "file": "tf-loss.jpg",
+      "description": "The TF-loss event selected at 4.47 seconds (sample 224 of 451), showing withheld transforms/odometry and the observed progress abort.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:50:07.885623+00:00",
+      "ui_version": "before presentation-only follow-up",
+      "ui_sha256_lf": {
+        "web/app.js": "0b73e7d25b9022b370e3d6325132fb907c438709507d8b0e479f81be43d1e680",
+        "web/style.css": "5b4d1e96d51efc21818eee2354375c89276addfc3f8d73ab9bfb67fe1707e603"
+      }
+    },
+    {
+      "file": "cancellation.jpg",
+      "description": "First actual browser cancellation: 740 samples, 317 evidence events, action status 5 and 1.592 m remaining goal distance.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:51:41.134624+00:00",
+      "ui_version": "before presentation-only follow-up",
+      "ui_sha256_lf": {
+        "web/app.js": "0b73e7d25b9022b370e3d6325132fb907c438709507d8b0e479f81be43d1e680",
+        "web/style.css": "5b4d1e96d51efc21818eee2354375c89276addfc3f8d73ab9bfb67fe1707e603"
+      }
+    },
+    {
+      "file": "mobile.jpg",
+      "description": "390 by 844 requested viewport, 375 px document without overflow; the browser-created Dijkstra result is identified by its Local short ID.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:54:43.201416+00:00",
+      "ui_version": "after presentation corrections",
+      "ui_sha256_lf": {
+        "web/app.js": "681c02ce40e08a7890e879649131188570a179190a17d7cae74f70eb86d3a939",
+        "web/style.css": "9588d04adf49c930cf2a98ad3d4eb1a395fcf0baa8b2befdd589951e7b4525ee",
+        "app.js": "fac97007601c6b8a3bdb2370ad8636a01307e439d53801d635e6659659ed7aa8"
+      }
+    },
+    {
+      "file": "legacy.jpg",
+      "description": "Original grid planner in its dark custom-font view: Slow terrain, Dijkstra, 1 by 1 footprint and diagonal moves; 268 expansions, 21 moves, cost 24.728.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:53:58.575725+00:00",
+      "ui_version": "after presentation corrections",
+      "ui_sha256_lf": {
+        "web/app.js": "681c02ce40e08a7890e879649131188570a179190a17d7cae74f70eb86d3a939",
+        "web/style.css": "9588d04adf49c930cf2a98ad3d4eb1a395fcf0baa8b2befdd589951e7b4525ee",
+        "app.js": "fac97007601c6b8a3bdb2370ad8636a01307e439d53801d635e6659659ed7aa8"
+      }
+    },
+    {
+      "file": "cancellation-feedback.jpg",
+      "description": "Second actual browser cancellation with the configuration drawer left open: terminal feedback confirms verified cancelled evidence.",
+      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "saved_utc": "2026-11-30T01:55:38.605753+00:00",
+      "ui_version": "after presentation corrections",
+      "ui_sha256_lf": {
+        "web/app.js": "681c02ce40e08a7890e879649131188570a179190a17d7cae74f70eb86d3a939",
+        "web/style.css": "9588d04adf49c930cf2a98ad3d4eb1a395fcf0baa8b2befdd589951e7b4525ee",
+        "app.js": "fac97007601c6b8a3bdb2370ad8636a01307e439d53801d635e6659659ed7aa8"
+      }
+    }
+  ]
+}

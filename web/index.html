@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terrain Pilot</title>
+    <link rel="stylesheet" href="/web/style.css" />
+    <script type="module" src="/web/app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="/">Terrain Pilot</a>
+      <label class="run-choice"
+        >Recorded run
+        <select id="runs" aria-label="Recorded navigation run"></select
+      ></label>
+      <span id="outcome" class="outcome">Loading</span>
+      <button id="inspect-open" aria-expanded="false">Inspect</button>
+      <button id="configure-open" class="primary">Configure run</button>
+    </header>
+    <main>
+      <p id="notice" role="status" hidden></p>
+      <section class="spatial" aria-label="Navigation map and recorded robot movement">
+        <div class="map-heading">
+          <span>TB3 Sandbox</span><span id="map-meta">Nav2 occupancy map · 0.05 m / cell</span>
+        </div>
+        <div class="map-wrap">
+          <canvas
+            id="map"
+            tabindex="0"
+            aria-label="Recorded navigation path on the source occupancy map"
+          ></canvas>
+          <div class="map-tools">
+            <button id="fit">Fit map</button
+            ><label><input id="show-plan" type="checkbox" checked /> Plan</label
+            ><label><input id="show-trail" type="checkbox" checked /> Motion</label
+            ><label><input id="compare" type="checkbox" /> Compare planner</label>
+          </div>
+          <div class="position-readout">
+            <span id="position">—</span><span id="transform">—</span>
+          </div>
+        </div>
+        <div class="map-caption">
+          <span class="key"
+            ><i class="planned"></i> Nav2 plan <i class="motion"></i> Authored plant pose
+            <i class="obstacle"></i> Blocked / unknown</span
+          ><span>ROS 2 middleware · simulated motion</span>
+        </div>
+      </section>
+      <section class="transport" aria-labelledby="timeline-title">
+        <div class="transport-heading">
+          <h1 id="timeline-title">Execution timeline</h1>
+          <span id="clock">—</span><button id="play" disabled>Play</button
+          ><button id="start" disabled>Start</button
+          ><a id="export" aria-disabled="true">Evidence JSON</a>
+        </div>
+        <canvas id="timeline" aria-label="Observed linear velocity and action events"></canvas>
+        <input
+          type="range"
+          id="scrub"
+          min="0"
+          max="1"
+          value="0"
+          disabled
+          aria-label="Recorded sample"
+        />
+        <div class="timeline-footer">
+          <span id="sample-state">No verified run selected</span><span id="duration">—</span>
+        </div>
+      </section>
+      <section class="run-summary" aria-label="Selected run facts"><dl id="facts"></dl></section>
+    </main>
+    <aside id="inspector" hidden aria-label="Run inspector">
+      <div class="drawer-heading">
+        <h2>Inspection</h2>
+        <button id="inspect-close" aria-label="Close inspector">Close</button>
+      </div>
+      <nav aria-label="Inspection view">
+        <button data-panel="route" aria-pressed="true">Route</button
+        ><button data-panel="events" aria-pressed="false">Events</button
+        ><button data-panel="source" aria-pressed="false">Source</button>
+      </nav>
+      <div id="route-panel">
+        <h3>Action attempts</h3>
+        <div id="attempts"></div>
+        <h3>Selected sample</h3>
+        <dl id="sample"></dl>
+      </div>
+      <div id="events-panel" hidden><ol id="events"></ol></div>
+      <div id="source-panel" hidden>
+        <h3>Source and execution</h3>
+        <dl id="source"></dl>
+        <p>
+          The map is a publisher-provided simulation fixture. Motion uses an authored ideal
+          differential-drive plant with perfect odometry. Nav2 planner and controller actions
+          execute through actual ROS 2 middleware.
+        </p>
+        <p>
+          No physical robot, perception, SLAM, production deployment or safety certification is
+          claimed.
+        </p>
+        <a
+          href="https://github.com/ros-navigation/navigation2/tree/c7046550547d382a5186d106b0895eda02485d7c/nav2_bringup/maps"
+          target="_blank"
+          rel="noreferrer"
+          >Pinned map source</a
+        >
+      </div>
+    </aside>
+    <dialog id="settings">
+      <form id="run-form">
+        <div class="drawer-heading">
+          <h2>Configure run</h2>
+          <button id="settings-close" type="button">Close</button>
+        </div>
+        <label
+          >Qualification case<select id="scenario">
+            <option value="nominal">Nominal route</option>
+            <option value="progress-timeout">Progress allowance too short</option>
+            <option value="stall-recovery">Actuator stall and recovery</option>
+            <option value="tf-loss">TF / odometry publisher loss</option>
+            <option value="cancel">Timed action cancellation</option>
+            <option value="deadline">Supervisor deadline</option>
+            <option value="blocked-goal">Blocked goal</option>
+          </select></label
+        >
+        <label
+          >NavFn planner<select id="planner">
+            <option>AStar</option>
+            <option>Dijkstra</option>
+          </select></label
+        >
+        <fieldset>
+          <legend>Start · metres</legend>
+          <label
+            >X<input
+              id="start-x"
+              type="number"
+              step="0.05"
+              min="-3"
+              max="3"
+              value="-1.5"
+              required /></label
+          ><label
+            >Y<input id="start-y" type="number" step="0.05" min="-3" max="3" value="-1.5" required
+          /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Goal · metres</legend>
+          <label
+            >X<input
+              id="goal-x"
+              type="number"
+              step="0.05"
+              min="-3"
+              max="3"
+              value="1.5"
+              required /></label
+          ><label
+            >Y<input id="goal-y" type="number" step="0.05" min="-3" max="3" value="1.5" required
+          /></label>
+        </fieldset>
+        <p>
+          One local ROS 2 container. Two CPU limit, 768 MiB, isolated network. Full navigation may
+          take about 30 seconds.
+        </p>
+        <button class="primary" id="submit">Run qualification</button>
+        <button type="button" id="cancel" disabled>Cancel selected run</button>
+        <p id="settings-status" role="status"></p>
+      </form>
+    </dialog>
+    <footer><span>Nav2 · Apache 2.0 map</span><a href="/legacy">Original grid planner</a></footer>
+  </body>
+</html>

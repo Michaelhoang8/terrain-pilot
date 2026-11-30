@@ -81,12 +81,12 @@ function draw() {
       weight = map.cells[id];
     ctx.fillStyle =
       weight === 0
-        ? '#65564a'
+        ? '#51675f'
         : blocked[id]
-          ? '#b6afa2'
+          ? '#374a44'
           : weight > 1
-            ? `hsl(38 42% ${91 - weight * 3}%)`
-            : '#f7f1e6';
+            ? `hsl(35 24% ${25 + weight * 3}%)`
+            : '#1d3030';
     ctx.fillRect(x, y, 32, 32);
     if (weight === 0) {
       ctx.fillStyle = '#ffffff20';
@@ -95,18 +95,18 @@ function draw() {
       ctx.fillRect(x + 1, y + 28, 30, 3);
     }
     if (expanded.has(id)) {
-      ctx.fillStyle = '#c5c9ad';
+      ctx.fillStyle = '#355b50';
       ctx.fillRect(x + 2, y + 2, 28, 28);
     } else if (frontier.has(id)) {
-      ctx.fillStyle = '#e4c99d';
+      ctx.fillStyle = '#60523c';
       ctx.fillRect(x + 2, y + 2, 28, 28);
     }
-    ctx.strokeStyle = '#dcd3c4';
+    ctx.strokeStyle = '#334b45';
     ctx.lineWidth = 0.6;
     ctx.strokeRect(x + 0.3, y + 0.3, 31.4, 31.4);
     if (weight > 1 && !blocked[id]) {
-      ctx.fillStyle = '#8a774c';
-      ctx.font = '10px monospace';
+      ctx.fillStyle = '#d0c19a';
+      ctx.font = '12px "Mona Sans"';
       ctx.textAlign = 'center';
       ctx.fillText(String(weight), x + 16, y + 20);
     }
@@ -119,12 +119,12 @@ function draw() {
       index ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
     });
     ctx.lineJoin = ctx.lineCap = 'round';
-    ctx.strokeStyle = '#fff8e8';
+    ctx.strokeStyle = '#d4e7de';
     ctx.lineWidth = 8;
     ctx.stroke();
     const routeColor = ctx.createLinearGradient(0, 0, map.width * 32, map.height * 32);
-    routeColor.addColorStop(0, '#9b602e');
-    routeColor.addColorStop(1, '#d67b36');
+    routeColor.addColorStop(0, '#d09956');
+    routeColor.addColorStop(1, '#efc38d');
     ctx.strokeStyle = routeColor;
     ctx.lineWidth = 4;
     ctx.stroke();
@@ -143,7 +143,7 @@ function draw() {
       ctx.moveTo(-3, -4);
       ctx.lineTo(1, 0);
       ctx.lineTo(-3, 4);
-      ctx.strokeStyle = '#fff8e8';
+      ctx.strokeStyle = '#d4e7de';
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.restore();
@@ -159,13 +159,13 @@ function draw() {
       0,
       Math.PI * 2,
     );
-    ctx.strokeStyle = '#65754b';
+    ctx.strokeStyle = '#a8d9c4';
     ctx.lineWidth = 2;
     ctx.stroke();
   }
   for (const [id, color, label] of [
-    [map.start, '#7e8a5c', 'S'],
-    [map.goal, '#c87845', 'G'],
+    [map.start, '#81bca2', 'S'],
+    [map.goal, '#e7b166', 'G'],
   ]) {
     const x = (id % map.width) * 32 + 16,
       y = Math.floor(id / map.width) * 32 + 16;
@@ -174,13 +174,13 @@ function draw() {
     ctx.fillStyle = color;
     ctx.fill();
     ctx.fillStyle = 'white';
-    ctx.font = 'bold 12px Arial';
+    ctx.font = 'bold 12px "Mona Sans"';
     ctx.textAlign = 'center';
     ctx.fillText(label, x, y + 4);
   }
   const x = selected % map.width,
     y = Math.floor(selected / map.width);
-  ctx.strokeStyle = '#c87845';
+  ctx.strokeStyle = '#e7b166';
   ctx.lineWidth = 2;
   ctx.strokeRect(x * 32 + 2, y * 32 + 2, 28, 28);
   $('cell-info').textContent =

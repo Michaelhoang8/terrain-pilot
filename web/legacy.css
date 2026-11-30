@@ -1,0 +1,117 @@
+@font-face {
+  font-family: Michroma;
+  src: url('/web/fonts/michroma-Michroma-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('/web/fonts/monasans-MonaSans%5Bwdth%2Cwght%5D.ttf') format('truetype');
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  font:
+    16px/1.6 'Mona Sans',
+    sans-serif;
+  color: #e4ece7;
+  background: #0e181a;
+  --line: #43554f;
+  --muted: #a7bbb4;
+}
+header,
+.planning-bar,
+dialog,
+.comparison > div,
+.comparison > article {
+  background: #182628;
+  color: #e4ece7;
+  border-color: #43554f;
+}
+h1,
+dialog > h2,
+dialog summary {
+  font-family: Michroma, sans-serif;
+  color: #d4e7de;
+  font-size: 18px;
+}
+button,
+input,
+select,
+.file {
+  background: #233537;
+  color: #dce8e0;
+  border-color: #52695e;
+  font-family: 'Mona Sans', sans-serif;
+  font-size: 14px;
+}
+button:hover:not(:disabled) {
+  background: #344a45;
+}
+.primary,
+.primary:hover:not(:disabled) {
+  background: #a8d9c4;
+  color: #112220;
+  border-color: #a8d9c4;
+}
+label,
+.planning-bar .check,
+dialog p,
+.comparison p,
+.file,
+td,
+th,
+#status {
+  font-family: 'Mona Sans', sans-serif;
+  font-size: 14px;
+  color: #becfc5;
+}
+table,
+th,
+.playback,
+.playback time,
+output {
+  font-family: 'Mona Sans', sans-serif;
+  font-size: 13px;
+  color: #e4ece7;
+}
+dialog::backdrop {
+  background: #0009;
+}
+dialog .close,
+.comparison h3 {
+  color: #e7b166;
+}
+a {
+  color: #a8d9c4;
+  font-size: 13px;
+  text-decoration: none;
+}
+canvas {
+  background: #182628;
+  border-color: #43554f;
+  box-shadow: none;
+}
+.canvas-wrap,
+.map-frame {
+  background: #172528;
+  border-color: #43554f;
+}
+td,
+th {
+  border-color: #43554f;
+}
+.legend,
+.legend span,
+.subtitle,
+.hint,
+.instructions {
+  font-size: 12px;
+  color: #b9cbc2;
+}
+input[type='range'] {
+  accent-color: #e7b166;
+}
+input[type='range']::-webkit-slider-thumb {
+  border-color: #172528;
+}

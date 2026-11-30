@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.png -text
+*.jpg -text
+*.mp4 -text
+*.webm -text
+*.ttf -text
+*.pgm -text
+sources/nav2/LICENSE -text -whitespace
+sources/nav2/package.xml -text
+sources/nav2/tb3_sandbox.yaml -text
+sources/nav2/Apache-2.0.txt -text -whitespace
+web/fonts/*OFL.txt -text -whitespace

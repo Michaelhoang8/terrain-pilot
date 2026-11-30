@@ -1,0 +1,49 @@
+{
+  "checked_utc": "2026-11-30T01:56:03.948270+00:00",
+  "scope": "Read-only download/source/SQLite verification; no browser interaction or native execution",
+  "verifier_sha256_lf": "6ed24f125133977b8dcd5a27984937bb0e403d771e703452ed5aebc61dc72f40",
+  "exports": [
+    {
+      "download": "evidence/browser-run.json",
+      "bytes": 512685,
+      "sha256": "6d95122cbc49002b2f0aa91676471d7327b9ab7e4aeb3ade584998b833118ad9",
+      "run_id": "91673436-c504-4318-9e94-ee4651304d06",
+      "ledger_status": "completed",
+      "outcome": "succeeded",
+      "source_report_sha256": "2c238096d3faa7c7fb48c8d7de458c3dcf7c59e32699e794f0b4e3663901c65a",
+      "method_sha256": "1152808f1e6722913f29e406b9f8e54992458a28cb8baad65b4b55df7700780d",
+      "samples": 975,
+      "events": 444,
+      "history_revisions": 3,
+      "checks": "Exact source report/events and full SQLite history/payload agree"
+    },
+    {
+      "download": "evidence/browser-cancelled.json",
+      "bytes": 376118,
+      "sha256": "a66520ca07ccfac4d96d5d203aa3afaa3e7dc14c0ba341c59574084694ccb70b",
+      "run_id": "b7cc006e-cb12-42bb-bf62-b7e434d72dde",
+      "ledger_status": "completed",
+      "outcome": "cancelled",
+      "source_report_sha256": "a526762f71135482ee34069777a3bf2dc12b1ee4370fbe141cc91a17b5e8e7ee",
+      "method_sha256": "1152808f1e6722913f29e406b9f8e54992458a28cb8baad65b4b55df7700780d",
+      "samples": 740,
+      "events": 317,
+      "history_revisions": 4,
+      "checks": "Exact source report/events and full SQLite history/payload agree"
+    },
+    {
+      "download": "evidence/browser-cancelled-followup.json",
+      "bytes": 201149,
+      "sha256": "951f107be0ff56c7ae8aff82009a7cb74171f7c68126d12bf9173e424f86cb75",
+      "run_id": "a1b40629-7d88-48da-8c24-f98a0308278f",
+      "ledger_status": "completed",
+      "outcome": "cancelled",
+      "source_report_sha256": "967a55fcb861ca606dd96c2b62f0a5611153c34466f1a1f66c4f0720e8d8e72b",
+      "method_sha256": "1152808f1e6722913f29e406b9f8e54992458a28cb8baad65b4b55df7700780d",
+      "samples": 420,
+      "events": 140,
+      "history_revisions": 4,
+      "checks": "Exact source report/events and full SQLite history/payload agree"
+    }
+  ]
+}

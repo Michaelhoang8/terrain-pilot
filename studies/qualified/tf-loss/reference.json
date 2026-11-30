@@ -1,0 +1,26 @@
+{
+  "run_id": "7cefb949-2182-49d6-b3b8-0e6f1f5df0e1",
+  "outcome": "controller_failed",
+  "source_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+  "report_sha256": "bb34b1f2f55f9ac9348eede44ba309fad46c16d7c1b5ceb0d8e7ba4b1c7810d3",
+  "samples": 451,
+  "events": 156,
+  "action_results": [
+    {
+      "cancellation": null,
+      "elapsed_s": 4.999608220001392,
+      "error_code": 105,
+      "final_pose": [
+        -1.5,
+        -1.5,
+        -1.5031966781795862
+      ],
+      "status": 6
+    }
+  ],
+  "maximum_motion_error_m_or_rad": 4.440892098500626e-16,
+  "maximum_clearance_error_m": 4.996003610813204e-16,
+  "minimum_conservative_swept_clearance_m": 0.39051248379533376,
+  "goal_error_m": 4.242640687119285,
+  "scope": "Independent source raster, Simpson motion quadrature, rectangle geometry and action/event/result identity. Does not reimplement NavFn or certify a physical robot."
+}

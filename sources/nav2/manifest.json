@@ -1,0 +1,42 @@
+{
+  "repository": "https://github.com/ros-navigation/navigation2",
+  "commit": "c7046550547d382a5186d106b0895eda02485d7c",
+  "commit_date": "2026-11-18T02:29:34Z",
+  "source_kind": "Publisher-provided simulation occupancy map; not real robot recordings",
+  "files": [
+    {
+      "file": "tb3_sandbox.pgm",
+      "upstream_path": "nav2_bringup/maps/tb3_sandbox.pgm",
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/c7046550547d382a5186d106b0895eda02485d7c/nav2_bringup/maps/tb3_sandbox.pgm",
+      "bytes": 147512,
+      "sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc"
+    },
+    {
+      "file": "tb3_sandbox.yaml",
+      "upstream_path": "nav2_bringup/maps/tb3_sandbox.yaml",
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/c7046550547d382a5186d106b0895eda02485d7c/nav2_bringup/maps/tb3_sandbox.yaml",
+      "bytes": 138,
+      "sha256": "2a284eba0a3aa4a904bce71734c56a543e979899f1cf34daad6e8215e608b438"
+    },
+    {
+      "file": "package.xml",
+      "upstream_path": "nav2_bringup/package.xml",
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/c7046550547d382a5186d106b0895eda02485d7c/nav2_bringup/package.xml",
+      "bytes": 1575,
+      "sha256": "ac6d5c507fd17a8b64ea19365f2b1e0b07a03c233327d4f8a05cb94e629bfb5e"
+    },
+    {
+      "file": "LICENSE",
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/c7046550547d382a5186d106b0895eda02485d7c/LICENSE",
+      "bytes": 524,
+      "sha256": "e71fcb65bd31cdbdcf50cf43ab87a0c600ea3ec407495c2e15d1e68bc9c3bfc1"
+    }
+  ],
+  "license": "Apache-2.0 per nav2_bringup/package.xml and repository LICENSE unmarked-file policy",
+  "license_text": {
+    "file": "Apache-2.0.txt",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

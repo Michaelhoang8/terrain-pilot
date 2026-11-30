@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-11-30T01:57:35.108545+00:00",
+  "scope": "Read-only successful actual Docker daemon queries after browser-created terminal runs; confirms absence at this observation, not a stop/remove mutation.",
+  "runs": [
+    {
+      "run_id": "91673436-c504-4318-9e94-ee4651304d06",
+      "exact_owned_name": "terrain-pilot-91673436-c504-4318-9e94-ee4651304d06",
+      "docker_ps_exit_code": 0,
+      "remaining_container_rows": []
+    },
+    {
+      "run_id": "b7cc006e-cb12-42bb-bf62-b7e434d72dde",
+      "exact_owned_name": "terrain-pilot-b7cc006e-cb12-42bb-bf62-b7e434d72dde",
+      "docker_ps_exit_code": 0,
+      "remaining_container_rows": []
+    },
+    {
+      "run_id": "a1b40629-7d88-48da-8c24-f98a0308278f",
+      "exact_owned_name": "terrain-pilot-a1b40629-7d88-48da-8c24-f98a0308278f",
+      "docker_ps_exit_code": 0,
+      "remaining_container_rows": []
+    }
+  ]
+}
