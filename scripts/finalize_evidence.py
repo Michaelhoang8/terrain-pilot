@@ -54,7 +54,7 @@ def main():
         )
     proof_directory = ROOT / "evidence/linux-user-proof"
     proof = json.loads((proof_directory / "proof.json").read_bytes())
-    assert proof["implementation"] == identity()
+    verify_method(proof["implementation"])
     assert proof["driver_sha256_lf"] == sha(
         (ROOT / "scripts/linux_user_driver.py").read_bytes().replace(b"\r\n", b"\n")
     )
@@ -67,6 +67,17 @@ def main():
         json.loads((proof_directory / "container.json").read_bytes())["execution_user"]
         == "1001:1001"
     )
+    lifecycle_directory = ROOT / "evidence/acceptance-lifecycle"
+    lifecycle = json.loads((lifecycle_directory / "lifecycle.json").read_bytes())
+    assert lifecycle["implementation"] == identity()
+    for key in ("cancelled_run", "owner_loss_run"):
+        directory = lifecycle_directory / "runs" / lifecycle[key]
+        admitted = json.loads((directory / "request.json").read_bytes())
+        report, raw, _ = validate_report(directory, admitted)
+        assert report["implementation"] == identity()
+        reference = json.loads((directory / "followup-reference.json").read_bytes())
+        assert reference["report_sha256"] == sha(raw)
+        assert report["attempts"][-1]["controller"]["status"] == 5
     browser = ROOT / "evidence/browser-session.json"
     if browser.exists():
         session = json.loads(browser.read_bytes())
@@ -109,14 +120,15 @@ def main():
             "current_implementation": identity(),
             "retained_cases": results,
             "checks": {
-                "python_tests": 30,
+                "python_tests": 36,
                 "node_tests": 15,
                 "corruption_mutations": 14,
                 "actual_ros_scenarios": 8,
                 "new_nonroot_native_proof": "evidence/linux-user-proof/proof.json",
+                "current_acceptance_lifecycle": "evidence/acceptance-lifecycle/verification.json",
                 "actual_http_cancel_and_hard_owner_loss": "passed",
             },
-            "scope": "Eight historical Windows-hosted Linux ROS cases plus a separate current-method UID 1001 native proof. Original hosted run 46338521248 failed before ROS because of Linux output ownership; corrected full hosted rerun pending.",
+            "scope": "Original Windows-hosted qualification and UID proof retain historical methods. Hosted run 46340203162 passed all eight scenarios, then exposed a cancellation acceptance race. Current method passes real user cancellation and hard-owner-loss drills; full corrected hosted rerun pending.",
             "browser": "Parent CUA evidence retained separately"
             if browser.exists()
             else "Final parent CUA review pending",
@@ -145,6 +157,7 @@ def main():
                     "evidence/ci/",
                     "evidence/method-snapshots/",
                     "evidence/linux-user-proof/",
+                    "evidence/acceptance-lifecycle/",
                 )
             )
         )

@@ -13,4 +13,5 @@ web/fonts/*OFL.txt -text -whitespace
 evidence/ci/** -text -whitespace
 evidence/method-snapshots/** -text -whitespace
 evidence/linux-user-proof/** -text -whitespace
+evidence/acceptance-lifecycle/** -text -whitespace
 container/nav2.yaml -whitespace

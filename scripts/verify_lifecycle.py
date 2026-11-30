@@ -28,6 +28,27 @@ def wait(predicate, seconds=80):
     raise TimeoutError("Lifecycle observation did not arrive within its bound")
 
 
+def assert_cancel_evidence(report, events, reason):
+    """An interrupted client wait is not evidence of a cancelled remote action."""
+    assert report["attempts"], (
+        "Missing terminal controller attempt after active-goal cancellation"
+    )
+    terminal = report["attempts"][-1]["controller"]
+    assert terminal["status"] == 5 and terminal["cancellation"] == reason
+    accepted = [event for event in events if event["type"] == "controller_accepted"]
+    responses = [event for event in events if event["type"] == "action_cancel_response"]
+    results = [event for event in events if event["type"] == "controller_result"]
+    assert len(accepted) == len(responses) == len(results) == 1
+    assert len(bytes.fromhex(accepted[0]["detail"]["goal_uuid"])) == 16
+    assert responses[0]["detail"] == {
+        "reason": reason,
+        "return_code": 0,
+        "goals_canceling": 1,
+    }
+    assert accepted[0]["sequence"] < responses[0]["sequence"] < results[0]["sequence"]
+    assert results[0]["detail"] == terminal
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -129,10 +150,8 @@ def main():
             terminal["status"] == "completed" and terminal["outcome"] == "cancelled"
         ), terminal
         exported = call("GET", f"/api/runs/{run}/export")
-        assert (
-            exported[0] == 200
-            and exported[1]["report"]["attempts"][-1]["controller"]["status"] == 5
-        )
+        assert exported[0] == 200
+        assert_cancel_evidence(exported[1]["report"], exported[1]["events"], "user")
         write_json(directory / "cancel-export.json", exported[1])
         checks.append(
             "Actual HTTP revisioned cancellation produces CancelGoal status5 and source-bound export; stale revision rejected"
@@ -153,7 +172,7 @@ def main():
         report, _, events = validate_report(stage, admitted)
         assert report["outcome"] == "interrupted"
         assert any(event["type"] == "owner_heartbeat_expired" for event in events)
-        assert report["attempts"][-1]["controller"]["cancellation"] == "owner_lost"
+        assert_cancel_evidence(report, events, "owner_lost")
         inspection = subprocess.run(
             ["docker", "inspect", "terrain-pilot-" + run], capture_output=True
         )

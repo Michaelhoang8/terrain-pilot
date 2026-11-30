@@ -1,0 +1,42 @@
+[INFO] [1796005366.739170835] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796005366.740568221] [controller_server]: Creating controller server
+[INFO] [1796005366.745488109] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796005366.745865510] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1796005369.152161525] [controller_server]: Configuring controller interface
+[INFO] [1796005369.152212793] [controller_server]: getting progress checker plugins..
+[INFO] [1796005369.152324893] [controller_server]: getting goal checker plugins..
+[INFO] [1796005369.152369260] [controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1796005369.152395480] [local_costmap.local_costmap]: Configuring
+[INFO] [1796005369.156513937] [local_costmap.local_costmap]: Using plugin "static_layer"
+[INFO] [1796005369.159018150] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1796005369.160181522] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[INFO] [1796005369.160203245] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1796005369.160388625] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796005369.171495851] [local_costmap.local_costmap]: StaticLayer: Resizing costmap to 384 X 384 at 0.050000 m/pix
+[INFO] [1796005369.171590701] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1796005369.171738886] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1796005369.172037428] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1796005369.172133804] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[INFO] [1796005369.172809838] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796005369.174731278] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1796005369.591939530] [controller_server]: Activating
+[INFO] [1796005369.591999060] [local_costmap.local_costmap]: Activating
+[INFO] [1796005369.592007103] [local_costmap.local_costmap]: Checking transform
+[INFO] [1796005369.592160765] [local_costmap.local_costmap]: start
+[INFO] [1796005369.642368187] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796005370.152093578] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796005370.152215052] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1796005370.152254141] [controller_server]: Deactivating
+[INFO] [1796005370.152267591] [controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796005370.152297386] [local_costmap.local_costmap]: Deactivating
+[INFO] [1796005370.192589180] [controller_server]: Cleaning up
+[INFO] [1796005370.192650132] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796005370.192696623] [local_costmap.local_costmap]: Cleaning up
+[INFO] [1796005370.199379899] [local_costmap.local_costmap]: Destroying
+[INFO] [1796005370.201310232] [controller_server]: Destroying

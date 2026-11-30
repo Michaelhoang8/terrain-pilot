@@ -188,13 +188,17 @@ class Qualification(Node):
         if len(self.samples) > 9000:
             raise RuntimeError("Plant sample budget exceeded")
 
+    def check_cancel(self):
+        if self.owner_lost:
+            raise Cancelled("Execution owner heartbeat expired")
+        if (self.directory / "cancel").exists():
+            raise Cancelled("Cancellation requested by local workbench")
+
     def spin(self, seconds, check_cancel=True):
         until = time.monotonic() + seconds
         while time.monotonic() < until:
-            if check_cancel and self.owner_lost:
-                raise Cancelled("Execution owner heartbeat expired")
-            if check_cancel and (self.directory / "cancel").exists():
-                raise Cancelled("Cancellation requested by local workbench")
+            if check_cancel:
+                self.check_cancel()
             rclpy.spin_once(self, timeout_sec=0.02)
 
     def wait(self, future, seconds=10, check_cancel=True):
@@ -285,30 +289,37 @@ class Qualification(Node):
         )
 
     def follow(self, path, fault=None):
+        # Cancellation before dispatch must not create a new remote action.
+        self.check_cancel()
         client = ActionClient(self, FollowPath, "/follow_path")
-        if not client.wait_for_server(timeout_sec=5):
-            raise TimeoutError("Controller action not available")
-        message = FollowPath.Goal()
-        message.path, message.controller_id = path, "FollowPath"
-        message.goal_checker_id, message.progress_checker_id = (
-            "goal_checker",
-            "progress_checker",
-        )
-        handle = self.wait(
-            client.send_goal_async(message, feedback_callback=self.feedback)
-        )
-        if not handle.accepted:
-            raise RuntimeError("Controller rejected the action goal")
-        self.active_action = handle
-        self.record(
-            "controller_accepted",
-            {"goal_uuid": bytes(handle.goal_id.uuid).hex(), "fault": fault},
-        )
-        result = handle.get_result_async()
-        begun = time.monotonic()
-        injected = False
-        cancellation = None
         try:
+            if not client.wait_for_server(timeout_sec=5):
+                raise TimeoutError("Controller action not available")
+            message = FollowPath.Goal()
+            message.path, message.controller_id = path, "FollowPath"
+            message.goal_checker_id, message.progress_checker_id = (
+                "goal_checker",
+                "progress_checker",
+            )
+            self.check_cancel()
+            # Once sent, the server can already be moving while the acceptance
+            # reply is in flight. Keep spinning until the bounded reply arrives;
+            # then cancel the actual handle and collect its terminal result.
+            handle = self.wait(
+                client.send_goal_async(message, feedback_callback=self.feedback),
+                check_cancel=False,
+            )
+            if not handle.accepted:
+                raise RuntimeError("Controller rejected the action goal")
+            self.active_action = handle
+            self.record(
+                "controller_accepted",
+                {"goal_uuid": bytes(handle.goal_id.uuid).hex(), "fault": fault},
+            )
+            result = handle.get_result_async()
+            begun = time.monotonic()
+            injected = False
+            cancellation = None
             while not result.done():
                 age = time.monotonic() - begun
                 if self.owner_lost and cancellation is None:

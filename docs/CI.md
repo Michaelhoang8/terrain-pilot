@@ -6,7 +6,7 @@ The Linux runner owned its mode-0755 bind directory. Default container UID 0, wi
 
 The launcher now passes the POSIX host UID:GID. Network isolation, dropped capabilities, read-only root/source and resource limits are unchanged. Two command regressions verify POSIX identity and the Windows branch. Two further regressions verify exact historical source resolution and rejection of altered, missing or unbound snapshots.
 
-A separate ledger/review regression confirms all eight retained reports still expose their original method while a newly admitted request binds the current source. The final local suite passes 30 Python and 15 Node tests, with all 14 original corruption mutations rejected again. [Historical recheck](../evidence/historical-recheck.json) freshly reconciles all eleven historical records and 6,873 samples without replacing their original receipts.
+A separate ledger/review regression confirms all eight retained reports still expose their original method while a newly admitted request binds the current source. [Historical recheck](../evidence/historical-recheck.json) freshly reconciles all eleven historical records and 6,873 samples without replacing their original receipts.
 
 ## Actual local Linux permission proof
 
@@ -17,6 +17,16 @@ The proof creates one labeled tmpfs volume owned by UID/GID 1001 with mode 0755.
 The successful run contains 1,050 samples and 490 events, reaches 0.077343 m from the goal, and reaps both Nav2 servers with exit 0. Independent motion error is at most 4.44e-16 m/rad; rectangle-clearance error is at most 1.50e-15 m. These are numerical reconciliation errors on one observed execution, not physical localization accuracy or performance guarantees.
 
 This was orchestrated from Windows Docker Desktop. The proof driver maintains its own bounded heartbeat and keeps the completed container alive briefly for artifact transfer before tmpfs unmount. It does not reproduce the POSIX host launch end to end or rerun host-owner termination. The first proof harness attempt completed native execution but tried copying after tmpfs unmount and therefore could not retain the report; the final harness explicitly copies before shutdown. This artifact-transfer correction is separate from the application bind-mount permission fix.
+
+## Second hosted run: cancellation during goal acceptance
+
+[Run 46340203162](https://github.com/Michaelhoang8/terrain-pilot/actions/runs/46340203162) passed all four core jobs and all eight actual Linux ROS scenarios. A [fresh independent recheck](../evidence/ci-46340203162-recheck.json) verifies those eight original artifacts against their historical source snapshot. The later lifecycle step failed: cancellation arrived while the controller's goal-acceptance future was pending, and the client raised before retaining its handle. The report said cancelled but contained no terminal controller attempt. The original [failed artifact](../evidence/ci/46340203162/actual-navigation-evidence/) remains unchanged; this was a real lifecycle defect, not an assertion to suppress.
+
+The current client waits for the already-dispatched goal's acceptance within its existing deadline, then issues CancelGoal against the accepted handle and collects the terminal result. It rechecks cancellation after discovery and destroys the client on discovery/acceptance failure. Six controlled tests execute the actual method ASTs with delayed future doubles; they cover user cancellation and owner loss during acceptance, cancellation before/during discovery, discovery failure and a missing acceptance reply. These are host unit tests, not ROS executions.
+
+The fresh [actual lifecycle drill](../evidence/acceptance-lifecycle/lifecycle.json) uses the real loopback API and real ROS actions. Its stronger gate requires one accepted UUID, one successful CancelGoal response with one cancelling goal, and ordered terminal status 5. User cancellation produced 210 samples; hard owner termination produced 356. [Copied-byte and read-only SQLite verification](../evidence/acceptance-lifecycle/verification.json) confirms the cancelled report was published and the owner-loss stage remained unpublished after restart. Both native servers were reaped and owned containers removed. No added sleep is used to avoid the race.
+
+The final local suite passes 36 Python and 15 Node tests; all 14 corruption checks remain intact. Independent peer source review confirmed the bounded acceptance and discovery cleanup changes. A full hosted run of the current method is still pending at handoff.
 
 ## Historical evidence and next hosted run
 

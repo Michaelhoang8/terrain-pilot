@@ -26,6 +26,8 @@ RPP uses a 0.4 m/s desired speed and 20 Hz controller. The plant timer is nomina
 
 Queued cancellation becomes terminal without launching. Running cancellation records a revisioned intent and a local cancel marker; the ROS client requests actual action cancellation. A terminal **completed ledger receipt** can describe succeeded, cancelled, timed-out or failed navigation. It means evidence was verified, not that the robot reached its goal.
 
+The controller client checks cancellation before discovery and immediately before dispatch. After dispatch, a bounded acceptance wait continues spinning even when cancellation arrives: the server may already be executing while its reply is in flight. Once the handle arrives, cancellation goes through that handle and its terminal result is collected. Discovery/acceptance failure destroys the client; the enclosing run still owns native server cleanup. A client-side interrupted wait alone is not a CancelGoal receipt.
+
 A cancellation racing successful publication wins: no success report is exposed. Restart marks unfinished active jobs interrupted and preserves queued requests and completed receipts. A retained stage without an atomic published digest cannot be exported. Same-key retries bind identical inputs; changed-content retries conflict.
 
 Every Docker control call has a 15-second limit. The container runner has a 150-second execution budget; the parent has a 210-second total runner budget and an exact-label cleanup fallback. Native child stdin is disconnected from the liveness pipe. On owner loss, a changing heartbeat expires after three seconds, applies zero motion, cancels the active action and reaps both native servers. Cleanup failure is recorded as unconfirmed rather than represented as success.

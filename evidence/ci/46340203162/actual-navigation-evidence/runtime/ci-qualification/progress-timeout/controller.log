@@ -1,0 +1,45 @@
+[INFO] [1796005307.261304237] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796005307.262735074] [controller_server]: Creating controller server
+[INFO] [1796005307.268186356] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796005307.268832855] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1796005309.676358943] [controller_server]: Configuring controller interface
+[INFO] [1796005309.676407316] [controller_server]: getting progress checker plugins..
+[INFO] [1796005309.676530062] [controller_server]: getting goal checker plugins..
+[INFO] [1796005309.676573017] [controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1796005309.676603704] [local_costmap.local_costmap]: Configuring
+[INFO] [1796005309.680237257] [local_costmap.local_costmap]: Using plugin "static_layer"
+[INFO] [1796005309.682576920] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1796005309.683578117] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[INFO] [1796005309.683594391] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1796005309.683759271] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796005309.692931352] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1796005309.693110914] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1796005309.693400613] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1796005309.693539624] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[INFO] [1796005309.694016642] [local_costmap.local_costmap]: StaticLayer: Resizing costmap to 384 X 384 at 0.050000 m/pix
+[INFO] [1796005309.694231301] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796005309.695966239] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1796005310.116344956] [controller_server]: Activating
+[INFO] [1796005310.116406790] [local_costmap.local_costmap]: Activating
+[INFO] [1796005310.116415253] [local_costmap.local_costmap]: Checking transform
+[INFO] [1796005310.116588485] [local_costmap.local_costmap]: start
+[INFO] [1796005310.166771318] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796005310.681873644] [controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1796005311.682151549] [controller_server]: Failed to make progress
+[WARN] [1796005311.682306564] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1796005312.136572305] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796005312.136658996] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1796005312.136707159] [controller_server]: Deactivating
+[INFO] [1796005312.136723103] [controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796005312.136740650] [local_costmap.local_costmap]: Deactivating
+[INFO] [1796005312.166969712] [controller_server]: Cleaning up
+[INFO] [1796005312.167013679] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796005312.167060099] [local_costmap.local_costmap]: Cleaning up
+[INFO] [1796005312.175252616] [local_costmap.local_costmap]: Destroying
+[INFO] [1796005312.177885895] [controller_server]: Destroying
