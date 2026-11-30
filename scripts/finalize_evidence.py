@@ -128,7 +128,7 @@ def main():
                 "current_acceptance_lifecycle": "evidence/acceptance-lifecycle/verification.json",
                 "actual_http_cancel_and_hard_owner_loss": "passed",
             },
-            "scope": "Original Windows-hosted qualification and UID proof retain historical methods. Hosted run 46340203162 passed all eight scenarios, then exposed a cancellation acceptance race. Current method passes real user cancellation and hard-owner-loss drills; full corrected hosted rerun pending.",
+            "scope": "Original Windows-hosted qualification and UID proof retain historical methods. Current method passes real user cancellation and hard-owner-loss drills. Hosted run 46342895770 passed all five jobs, including eight native scenarios, lifecycle qualification and the actual browser workflow; original artifacts and prior failures are retained separately.",
             "browser": "Parent CUA evidence retained separately"
             if browser.exists()
             else "Final parent CUA review pending",

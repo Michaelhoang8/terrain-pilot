@@ -1,0 +1,45 @@
+[INFO] [1796006951.744980700] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796006951.745833028] [controller_server]: Creating controller server
+[INFO] [1796006951.751588913] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796006951.751879321] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1796006954.172240420] [controller_server]: Configuring controller interface
+[INFO] [1796006954.172280024] [controller_server]: getting progress checker plugins..
+[INFO] [1796006954.172380601] [controller_server]: getting goal checker plugins..
+[INFO] [1796006954.172417920] [controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1796006954.172444815] [local_costmap.local_costmap]: Configuring
+[INFO] [1796006954.176243744] [local_costmap.local_costmap]: Using plugin "static_layer"
+[INFO] [1796006954.178585723] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1796006954.179563445] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[INFO] [1796006954.179586741] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1796006954.179753530] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796006954.189160426] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1796006954.189284084] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1796006954.189572767] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1796006954.189659978] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[INFO] [1796006954.190116490] [local_costmap.local_costmap]: StaticLayer: Resizing costmap to 384 X 384 at 0.050000 m/pix
+[INFO] [1796006954.190467183] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796006954.192218508] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1796006954.612263236] [controller_server]: Activating
+[INFO] [1796006954.612326041] [local_costmap.local_costmap]: Activating
+[INFO] [1796006954.612332085] [local_costmap.local_costmap]: Checking transform
+[INFO] [1796006954.612484947] [local_costmap.local_costmap]: start
+[INFO] [1796006954.662694239] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796006955.197549344] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1796006955.347735604] [controller_server]: Cancellation was successful. Stopping the robot.
+[INFO] [1796006955.347801916] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1796006955.772438406] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796006955.772515270] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1796006955.772564131] [controller_server]: Deactivating
+[INFO] [1796006955.772577988] [controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796006955.772593802] [local_costmap.local_costmap]: Deactivating
+[INFO] [1796006955.812958723] [controller_server]: Cleaning up
+[INFO] [1796006955.813012816] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796006955.813062782] [local_costmap.local_costmap]: Cleaning up
+[INFO] [1796006955.821414387] [local_costmap.local_costmap]: Destroying
+[INFO] [1796006955.823522292] [controller_server]: Destroying

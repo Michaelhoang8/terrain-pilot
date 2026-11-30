@@ -1,5 +1,15 @@
 # Hosted execution and Linux ownership correction
 
+## Completed hosted validation
+
+[Run 46342895770](https://github.com/Michaelhoang8/terrain-pilot/actions/runs/46342895770) at `6df0d662d5c0c9fbc56a3bb770bdf02c869dd213` passed all five jobs. The full [original artifact](../evidence/ci/46342895770/actual-navigation-evidence/) contains eight ROS qualification cases, actual user-cancel and hard-owner-loss evidence, fourteen rejected corruption mutations, and the successful Chromium workflow. [Run metadata](../evidence/ci/46342895770/run.json) binds the commit and verified ZIP digest; [the original-file manifest](../evidence/ci/46342895770/manifest.json) hashes all 154 extracted files.
+
+A fresh [independent recheck](../evidence/ci/46342895770/qualification-recheck.json) verifies the eight retained hosted cases and 4,693 samples without rerunning ROS. The browser created Dijkstra run `7e817247-25ea-498a-9961-e16795494770`, downloaded its terminal evidence, and checked persistence and the 390 px interface. Its [workflow receipt](../evidence/ci/46342895770/actual-navigation-evidence/evidence/ci-browser/workflow.json), seven PNGs, network log and [original recording](../evidence/ci/46342895770/actual-navigation-evidence/evidence/ci-browser/video/c9c924061e4a1a861a81f16b237265a2.webm) are retained. The temporary browser-run native workspace is not included; the separate qualification and lifecycle files are retained in full.
+
+The [MP4 compatibility copy](../evidence/ci/46342895770/browser-workflow.mp4) preserves all 616 frames at 1440 by 1000 and every presentation timestamp, from 0 through 24.6 seconds. Both videos decode fully with FFmpeg's error gate. [Conversion metadata](../evidence/ci/46342895770/video-conversion.json) records exact commands and hashes; H.264 encoding is lossy, with no edits, overlays or speed changes. The eleven local CUA JPEGs remain separately attributed to their original executions.
+
+The following sections preserve the earlier failures and fixes in chronological order.
+
 The first hosted [Navigation qualification run 46338521248](https://github.com/Michaelhoang8/terrain-pilot/actions/runs/46338521248) used commit `10587a045f32a6fe6e76a0089a17146f55bea64c`. All four Windows/Linux core jobs passed. The actual ROS job failed before lifecycle configuration with `PermissionError` while creating `/output/effective-parameters.yaml`. The [original run metadata](../evidence/ci/46338521248/run.json) and complete [native failure artifact](../evidence/ci/46338521248/actual-navigation-evidence/) are preserved byte-for-byte. This run did not produce hosted browser evidence or a successful Linux navigation claim.
 
 The Linux runner owned its mode-0755 bind directory. Default container UID 0, with every capability dropped, could not bypass another user's write permissions. Docker Desktop's Windows bind mount had not exposed that boundary during local qualification.

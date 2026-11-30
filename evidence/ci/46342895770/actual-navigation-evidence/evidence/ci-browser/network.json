@@ -1,0 +1,307 @@
+[
+  {
+    "url": "http://127.0.0.1:34131/",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/style.css",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/app.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/fonts/monasans-MonaSans%5Bwdth%2Cwght%5D.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/fonts/michroma-Michroma-Regular.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/map",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/nominal-astar",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/nominal-dijkstra",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/stall-recovery",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/nominal-dijkstra",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/tf-loss",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/nominal-dijkstra",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/tf-loss/export",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 201,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/7e817247-25ea-498a-9961-e16795494770",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/nominal-astar",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/7e817247-25ea-498a-9961-e16795494770/export",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "url": "http://127.0.0.1:34131/",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/style.css",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/app.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/fonts/monasans-MonaSans%5Bwdth%2Cwght%5D.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/fonts/michroma-Michroma-Regular.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/map",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/nominal-astar",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/nominal-dijkstra",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/style.css",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/app.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/map",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/fonts/michroma-Michroma-Regular.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/fonts/monasans-MonaSans%5Bwdth%2Cwght%5D.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/nominal-astar",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/nominal-dijkstra",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/7e817247-25ea-498a-9961-e16795494770",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/api/runs/nominal-astar",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://127.0.0.1:34131/legacy",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "url": "http://127.0.0.1:34131/style.css",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/legacy.css",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "url": "http://127.0.0.1:34131/app.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "url": "http://127.0.0.1:34131/core.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/fonts/michroma-Michroma-Regular.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "url": "http://127.0.0.1:34131/web/fonts/monasans-MonaSans%5Bwdth%2Cwght%5D.ttf",
+    "status": 200,
+    "type": "font"
+  }
+]

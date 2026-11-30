@@ -1,0 +1,238 @@
+{
+  "checked_at": "2026-11-30T02:54:45.897377+00:00",
+  "passed": true,
+  "scope": "Fresh independent verification of original hosted qualification files; no native re-execution and no reconstruction of the temporary hosted browser workspace.",
+  "cases": [
+    {
+      "case": "action-cancel",
+      "run_id": "163899c4-f400-4c60-af3c-41d6652504b0",
+      "outcome": "cancelled",
+      "source_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+      "report_sha256": "7eacc1bd99cf0ba8437c185867c7004be55f9273d6121dd2507d2300a2e2423b",
+      "method_source": ".",
+      "verifier_sha256_lf": "37a7a9a22588ef39fbede4c14da1b15550f0f7923f6699440deec5f4ad8d3236",
+      "samples": 240,
+      "events": 42,
+      "action_results": [
+        {
+          "cancellation": "cancel",
+          "elapsed_s": 0.8600345520000019,
+          "error_code": 0,
+          "final_pose": [
+            -1.5,
+            -1.5,
+            0.6200173667999997
+          ],
+          "status": 5
+        }
+      ],
+      "maximum_motion_error_m_or_rad": 2.220446049250313e-16,
+      "maximum_clearance_error_m": 4.996003610813204e-16,
+      "minimum_conservative_swept_clearance_m": 0.39051248379533376,
+      "goal_error_m": 4.242640687119285,
+      "scope": "Independent source raster, Simpson motion quadrature, rectangle geometry and action/event/result identity. Does not reimplement NavFn or certify a physical robot."
+    },
+    {
+      "case": "action-deadline",
+      "run_id": "9011cdf7-d30f-4963-817e-41f234936b15",
+      "outcome": "timed_out",
+      "source_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+      "report_sha256": "0706aa16890090e8a7e1211ae76a0ce3c8ab11d393aa0eda79ac4a58dab78598",
+      "method_source": ".",
+      "verifier_sha256_lf": "37a7a9a22588ef39fbede4c14da1b15550f0f7923f6699440deec5f4ad8d3236",
+      "samples": 242,
+      "events": 44,
+      "action_results": [
+        {
+          "cancellation": "deadline",
+          "elapsed_s": 0.8998294670000178,
+          "error_code": 0,
+          "final_pose": [
+            -1.5,
+            -1.5,
+            0.6799860705000002
+          ],
+          "status": 5
+        }
+      ],
+      "maximum_motion_error_m_or_rad": 3.3306690738754696e-16,
+      "maximum_clearance_error_m": 4.996003610813204e-16,
+      "minimum_conservative_swept_clearance_m": 0.39051248379533376,
+      "goal_error_m": 4.242640687119285,
+      "scope": "Independent source raster, Simpson motion quadrature, rectangle geometry and action/event/result identity. Does not reimplement NavFn or certify a physical robot."
+    },
+    {
+      "case": "blocked-goal",
+      "run_id": "4062c84a-0503-42e9-b349-a8139a17809b",
+      "outcome": "planning_failed",
+      "source_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+      "report_sha256": "994709c7adab55d259b1689d4ce99a4b4c793be34199d0e2ae0718cea4779453",
+      "method_source": ".",
+      "verifier_sha256_lf": "37a7a9a22588ef39fbede4c14da1b15550f0f7923f6699440deec5f4ad8d3236",
+      "samples": 174,
+      "events": 12,
+      "action_results": [],
+      "maximum_motion_error_m_or_rad": 0.0,
+      "maximum_clearance_error_m": 4.996003610813204e-16,
+      "minimum_conservative_swept_clearance_m": 0.39051248379533376,
+      "goal_error_m": 1.5811388300841898,
+      "scope": "Independent source raster, Simpson motion quadrature, rectangle geometry and action/event/result identity. Does not reimplement NavFn or certify a physical robot."
+    },
+    {
+      "case": "nominal-astar",
+      "run_id": "795d91b4-9152-4f2c-b11f-0f5bfd026998",
+      "outcome": "succeeded",
+      "source_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+      "report_sha256": "51f042fbe9a5b7969f610525bb575a88051e4fdf1622264136618e4431156ba2",
+      "method_source": ".",
+      "verifier_sha256_lf": "37a7a9a22588ef39fbede4c14da1b15550f0f7923f6699440deec5f4ad8d3236",
+      "samples": 1050,
+      "events": 491,
+      "action_results": [
+        {
+          "cancellation": null,
+          "elapsed_s": 17.09972005600001,
+          "error_code": 0,
+          "final_pose": [
+            1.4364297940715716,
+            1.544091002482042,
+            -0.141292500933158
+          ],
+          "status": 4
+        }
+      ],
+      "maximum_motion_error_m_or_rad": 4.440892098500626e-16,
+      "maximum_clearance_error_m": 1.4988010832439613e-15,
+      "minimum_conservative_swept_clearance_m": 0.32087743370557403,
+      "goal_error_m": 0.07736399409062482,
+      "scope": "Independent source raster, Simpson motion quadrature, rectangle geometry and action/event/result identity. Does not reimplement NavFn or certify a physical robot."
+    },
+    {
+      "case": "nominal-dijkstra",
+      "run_id": "eeb80ef6-648a-417b-9f75-7fd4ac42a4c5",
+      "outcome": "succeeded",
+      "source_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+      "report_sha256": "76a7db3f48583f5fb3a7d85979dc7ac56ab1fde7d101974a79bea65d1caa6e74",
+      "method_source": ".",
+      "verifier_sha256_lf": "37a7a9a22588ef39fbede4c14da1b15550f0f7923f6699440deec5f4ad8d3236",
+      "samples": 969,
+      "events": 446,
+      "action_results": [
+        {
+          "cancellation": null,
+          "elapsed_s": 15.439578782000012,
+          "error_code": 0,
+          "final_pose": [
+            1.435242039237882,
+            1.5438544841846777,
+            -0.14017249753236216
+          ],
+          "status": 4
+        }
+      ],
+      "maximum_motion_error_m_or_rad": 4.440892098500626e-16,
+      "maximum_clearance_error_m": 1.4988010832439613e-15,
+      "minimum_conservative_swept_clearance_m": 0.325261517143341,
+      "goal_error_m": 0.07821003302116789,
+      "scope": "Independent source raster, Simpson motion quadrature, rectangle geometry and action/event/result identity. Does not reimplement NavFn or certify a physical robot."
+    },
+    {
+      "case": "progress-timeout",
+      "run_id": "21b16ce2-a5d3-4f6b-a9b4-ba98b9a4b37d",
+      "outcome": "controller_failed",
+      "source_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+      "report_sha256": "1d4475234cdf27ae6315a3097e29cb272326ca94ae1b77c5f7852121fffd534e",
+      "method_source": ".",
+      "verifier_sha256_lf": "37a7a9a22588ef39fbede4c14da1b15550f0f7923f6699440deec5f4ad8d3236",
+      "samples": 244,
+      "events": 44,
+      "action_results": [
+        {
+          "cancellation": null,
+          "elapsed_s": 0.967115922000005,
+          "error_code": 105,
+          "final_pose": [
+            -1.5,
+            -1.5,
+            0.7800329423000003
+          ],
+          "status": 6
+        }
+      ],
+      "maximum_motion_error_m_or_rad": 2.220446049250313e-16,
+      "maximum_clearance_error_m": 4.996003610813204e-16,
+      "minimum_conservative_swept_clearance_m": 0.39051248379533376,
+      "goal_error_m": 4.242640687119285,
+      "scope": "Independent source raster, Simpson motion quadrature, rectangle geometry and action/event/result identity. Does not reimplement NavFn or certify a physical robot."
+    },
+    {
+      "case": "stall-recovery",
+      "run_id": "f07a49a4-2585-4c15-a9c7-073021362235",
+      "outcome": "succeeded",
+      "source_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+      "report_sha256": "59c4fcd3d66950dc76188fd2dcc52420fc829c75620b34941c336edb9d2adf5e",
+      "method_source": ".",
+      "verifier_sha256_lf": "37a7a9a22588ef39fbede4c14da1b15550f0f7923f6699440deec5f4ad8d3236",
+      "samples": 1322,
+      "events": 621,
+      "action_results": [
+        {
+          "cancellation": null,
+          "elapsed_s": 4.999912692999999,
+          "error_code": 105,
+          "final_pose": [
+            -1.5,
+            -1.5,
+            0.6600025648000001
+          ],
+          "status": 6
+        },
+        {
+          "cancellation": null,
+          "elapsed_s": 16.440019879999994,
+          "error_code": 0,
+          "final_pose": [
+            1.4351646578802135,
+            1.5448101124436735,
+            -0.1476379334011942
+          ],
+          "status": 4
+        }
+      ],
+      "maximum_motion_error_m_or_rad": 4.440892098500626e-16,
+      "maximum_clearance_error_m": 1.4988010832439613e-15,
+      "minimum_conservative_swept_clearance_m": 0.32280539983331985,
+      "goal_error_m": 0.07881349989059248,
+      "scope": "Independent source raster, Simpson motion quadrature, rectangle geometry and action/event/result identity. Does not reimplement NavFn or certify a physical robot."
+    },
+    {
+      "case": "tf-loss",
+      "run_id": "9b8aed28-fed7-4b32-bd25-d6e6eac24610",
+      "outcome": "controller_failed",
+      "source_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+      "report_sha256": "26269759c973d9c38de8511799e16c619e69e1103202ab92c1eb203c5222e887",
+      "method_source": ".",
+      "verifier_sha256_lf": "37a7a9a22588ef39fbede4c14da1b15550f0f7923f6699440deec5f4ad8d3236",
+      "samples": 452,
+      "events": 157,
+      "action_results": [
+        {
+          "cancellation": null,
+          "elapsed_s": 4.999696950000015,
+          "error_code": 105,
+          "final_pose": [
+            -1.5,
+            -1.5,
+            -1.5031153990795874
+          ],
+          "status": 6
+        }
+      ],
+      "maximum_motion_error_m_or_rad": 8.881784197001252e-16,
+      "maximum_clearance_error_m": 4.996003610813204e-16,
+      "minimum_conservative_swept_clearance_m": 0.39051248379533376,
+      "goal_error_m": 4.242640687119285,
+      "scope": "Independent source raster, Simpson motion quadrature, rectangle geometry and action/event/result identity. Does not reimplement NavFn or certify a physical robot."
+    }
+  ]
+}

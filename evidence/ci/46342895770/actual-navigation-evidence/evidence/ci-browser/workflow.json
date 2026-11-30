@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checks": [
+    "Eight actual ROS receipts loaded; local fonts and populated map rendered",
+    "Explicit recorded-clock playback advances and pauses; no autoplay",
+    "Actual recovery attempts and withheld-TF failure render their observed outcomes",
+    "Native browser attachment exactly equals retained report/events/history",
+    "Actual browser form executed fresh ROS planner/controller and downloaded exact terminal evidence",
+    "390px page, selected local-run control and inspector have no horizontal overflow; persisted run survives reload",
+    "Dark custom-font legacy loads; no unexpected JS/HTTP/console errors"
+  ],
+  "browser": "Actual hosted Chromium / Playwright1.58.0",
+  "viewport": {
+    "width": 390,
+    "scroll": 390,
+    "selectLeft": 109,
+    "selectRight": 374
+  },
+  "new_run_id": "7e817247-25ea-498a-9961-e16795494770",
+  "console_errors": [],
+  "scope": "Real source map and actual ROS action data; separate from parent CUA screenshots."
+}

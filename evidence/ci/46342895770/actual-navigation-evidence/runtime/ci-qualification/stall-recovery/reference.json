@@ -1,0 +1,39 @@
+{
+  "run_id": "f07a49a4-2585-4c15-a9c7-073021362235",
+  "outcome": "succeeded",
+  "source_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+  "report_sha256": "59c4fcd3d66950dc76188fd2dcc52420fc829c75620b34941c336edb9d2adf5e",
+  "method_source": ".",
+  "verifier_sha256_lf": "37a7a9a22588ef39fbede4c14da1b15550f0f7923f6699440deec5f4ad8d3236",
+  "samples": 1322,
+  "events": 621,
+  "action_results": [
+    {
+      "cancellation": null,
+      "elapsed_s": 4.999912692999999,
+      "error_code": 105,
+      "final_pose": [
+        -1.5,
+        -1.5,
+        0.6600025648000001
+      ],
+      "status": 6
+    },
+    {
+      "cancellation": null,
+      "elapsed_s": 16.440019879999994,
+      "error_code": 0,
+      "final_pose": [
+        1.4351646578802135,
+        1.5448101124436735,
+        -0.1476379334011942
+      ],
+      "status": 4
+    }
+  ],
+  "maximum_motion_error_m_or_rad": 4.440892098500626e-16,
+  "maximum_clearance_error_m": 1.4988010832439613e-15,
+  "minimum_conservative_swept_clearance_m": 0.32280539983331985,
+  "goal_error_m": 0.07881349989059248,
+  "scope": "Independent source raster, Simpson motion quadrature, rectangle geometry and action/event/result identity. Does not reimplement NavFn or certify a physical robot."
+}

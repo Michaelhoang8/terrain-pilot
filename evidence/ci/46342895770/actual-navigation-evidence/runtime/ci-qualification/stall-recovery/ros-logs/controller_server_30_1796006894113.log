@@ -1,0 +1,45 @@
+[INFO] [1796006894.127909312] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796006894.128681002] [controller_server]: Creating controller server
+[INFO] [1796006894.134036350] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796006894.134298094] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1796006896.676042538] [controller_server]: Configuring controller interface
+[INFO] [1796006896.676097174] [controller_server]: getting progress checker plugins..
+[INFO] [1796006896.676231077] [controller_server]: getting goal checker plugins..
+[INFO] [1796006896.676274176] [controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1796006896.676301384] [local_costmap.local_costmap]: Configuring
+[INFO] [1796006896.679779504] [local_costmap.local_costmap]: Using plugin "static_layer"
+[INFO] [1796006896.682098920] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1796006896.683102814] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[INFO] [1796006896.683145451] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1796006896.683312785] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796006896.692784421] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1796006896.692903699] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1796006896.693241141] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1796006896.693368729] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[INFO] [1796006896.693857073] [local_costmap.local_costmap]: StaticLayer: Resizing costmap to 384 X 384 at 0.050000 m/pix
+[INFO] [1796006896.694002931] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796006896.695882150] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1796006897.115950925] [controller_server]: Activating
+[INFO] [1796006897.116014444] [local_costmap.local_costmap]: Activating
+[INFO] [1796006897.116020810] [local_costmap.local_costmap]: Checking transform
+[INFO] [1796006897.116181867] [local_costmap.local_costmap]: start
+[INFO] [1796006897.166396072] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796006897.699419248] [controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1796006902.699723673] [controller_server]: Failed to make progress
+[WARN] [1796006902.699838068] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1796006903.658931888] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1796006920.109210927] [controller_server]: Reached the goal!
+[INFO] [1796006920.536371421] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796006920.536453198] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1796006920.536499292] [controller_server]: Deactivating
+[INFO] [1796006920.536513397] [controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796006920.536529886] [local_costmap.local_costmap]: Deactivating
+[INFO] [1796006920.566746465] [controller_server]: Cleaning up
+[INFO] [1796006920.566803965] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796006920.566852577] [local_costmap.local_costmap]: Cleaning up

@@ -64,6 +64,8 @@ Cross-platform core checks and an actual Linux ROS/browser workflow are authored
 
 ## Running workbench
 
+The [hosted run 46342895770](https://github.com/Michaelhoang8/terrain-pilot/actions/runs/46342895770) passed all five jobs, including actual ROS navigation, cancellation, owner loss, and Chromium interaction. Watch the [original hosted recording](evidence/ci/46342895770/actual-navigation-evidence/evidence/ci-browser/video/c9c924061e4a1a861a81f16b237265a2.webm) or its [MP4 copy](evidence/ci/46342895770/browser-workflow.mp4). The copy retains all 616 frames and presentation times; [conversion verification](evidence/ci/46342895770/video-conversion.json) records both full decode checks. [Hosted evidence and failure history](docs/CI.md) separate this successful run from the earlier corrections.
+
 All eleven images are actual application screenshots. [Browser workflow and capture chronology](evidence/browser-session.json), [download/SQLite reconciliation](evidence/browser-export-verification.json) and the [image manifest](docs/screenshots/manifest.json) distinguish observed UI actions from numerical verification. The eight earlier desktop views precede small presentation corrections; the final mobile, legacy and cancellation-feedback views follow them.
 
 Retained NavFn A* result: 1,057 recorded samples over 21.15 seconds on the original Nav2 simulation map.
