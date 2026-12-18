@@ -2,8 +2,6 @@
 
 A ROS 2 navigation qualification workbench. Actual Nav2 planner and controller processes exchange actions, transforms, odometry and velocity commands with an authored, bounded differential-drive simulation. The map comes from the Nav2 project; recorded execution evidence drives the map and timeline.
 
-The project is based on the responsibilities in Amazon's [Robotics Software Development Engineer, Toronto](https://amazon.jobs/en/jobs/10421261/robotics-software-development-engineer) posting. [Job evidence](docs/job-source.json) separates the implemented scope from the employer's broader production work.
-
 ## What runs
 
 - NavFn A* and Dijkstra plugins provide real `ComputePathToPose` results.
@@ -114,6 +112,6 @@ Second actual browser cancellation with the configuration drawer left open: term
 
 ## Engineering notes
 
-[Architecture and protocol](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT-MODEL.md) · [Source provenance](docs/PROVENANCE.md) · [Interview guide](docs/INTERVIEW.md)
+[Architecture and protocol](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT-MODEL.md) · [Source provenance](docs/PROVENANCE.md)
 
 Original code is MIT licensed. Nav2 source assets retain their publisher Apache 2.0 terms; Michroma and Mona Sans retain their SIL Open Font Licenses. See [third-party attribution](THIRD_PARTY.md).
