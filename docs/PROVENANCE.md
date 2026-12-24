@@ -18,7 +18,7 @@ The PGM is decoded without resampling. Occupancy conversion and the row flip fol
 
 Michroma and Mona Sans are bundled from a pinned Google Fonts commit with original SIL OFL files. [Font provenance](../web/fonts/provenance.json) lists exact bytes and URLs. They are served locally.
 
-Source-linked numerical/HTTP/process checks are separate from browser observations. Eleven actual root CUA captures document workbench interactions, with exact dimensions/hashes and presentation-version chronology in the screenshot manifest and browser-session record. Three actual browser downloads were checked against read-only SQLite history and their original native report/event bytes; the motion oracle was rerun against retained copies. Hosted Chromium evidence is retained only after a completed CI run. No screenshot or animation is presented as robot camera footage or real-world motion.
+Source-linked numerical/HTTP/process checks are separate from browser observations. Eleven actual browser captures document workbench interactions, with exact dimensions/hashes and presentation-version chronology in the screenshot manifest and browser-session record. Three actual browser downloads were checked against read-only SQLite history and their original native report/event bytes; the motion oracle was rerun against retained copies. Hosted Chromium evidence is retained only after a completed CI run. No screenshot or animation is presented as robot camera footage or real-world motion.
 
 ## Historical implementation receipts
 

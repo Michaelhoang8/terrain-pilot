@@ -100,7 +100,7 @@ def main():
         write_json(
             ROOT / "docs/screenshots/manifest.json",
             {
-                "method": "Actual parent CUA running-app captures; dimensions are decoded file bytes",
+                "method": "Actual browser running-app captures; dimensions are decoded file bytes",
                 "captures": captures,
             },
         )
@@ -129,9 +129,9 @@ def main():
                 "actual_http_cancel_and_hard_owner_loss": "passed",
             },
             "scope": "Original Windows-hosted qualification and UID proof retain historical methods. Current method passes real user cancellation and hard-owner-loss drills. Hosted run 46342895770 passed all five jobs, including eight native scenarios, lifecycle qualification and the actual browser workflow; original artifacts and prior failures are retained separately.",
-            "browser": "Parent CUA evidence retained separately"
+            "browser": "Browser evidence retained separately"
             if browser.exists()
-            else "Final parent CUA review pending",
+            else "Final browser review pending",
         },
     )
     names = (

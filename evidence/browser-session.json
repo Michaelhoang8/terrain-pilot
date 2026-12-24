@@ -1,7 +1,7 @@
 {
   "schema": "terrain-browser-session/v1",
   "recorded_utc": "2026-11-30T01:57:34.974757+00:00",
-  "observer": "Root agent using actual CUA browser interactions on loopback port 8919",
+  "observer": "Local browser review interactions on loopback port 8919",
   "scope": "Actual local browser actions and JPEG screenshots; no local recording or physical robot execution claim. Hosted Chromium recording remains authored until CI executes.",
   "method_sha256": "1152808f1e6722913f29e406b9f8e54992458a28cb8baad65b4b55df7700780d",
   "chronology": "All captures use the final midpoint/sinc motion method and regenerated catalog. Eight desktop captures precede a presentation-only correction to terminal cancellation feedback and distinct local-run labels. Mobile, legacy and cancellation-feedback follow that correction, constrained mobile select sizing and four repaired legacy text separators. No navigation or report bytes changed during these UI corrections.",
@@ -51,7 +51,7 @@
     {
       "file": "overview.jpg",
       "description": "Retained NavFn A* result: 1,057 recorded samples over 21.15 seconds on the original Nav2 simulation map.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:47:54.508434+00:00",
       "ui_version": "before presentation-only follow-up",
       "ui_sha256_lf": {
@@ -62,7 +62,7 @@
     {
       "file": "comparison.jpg",
       "description": "The retained A* execution with the alternative NavFn Dijkstra plan overlaid; planned paths and recorded motion remain distinct.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:48:07.212119+00:00",
       "ui_version": "before presentation-only follow-up",
       "ui_sha256_lf": {
@@ -73,7 +73,7 @@
     {
       "file": "configure.jpg",
       "description": "Actual configuration drawer with Nominal and Dijkstra selected before the browser-created execution.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:48:16.146120+00:00",
       "ui_version": "before presentation-only follow-up",
       "ui_sha256_lf": {
@@ -84,7 +84,7 @@
     {
       "file": "source.jpg",
       "description": "Source inspector for the browser-created Dijkstra run, including exact map, method, provider image and UTC identities.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:49:00.144554+00:00",
       "ui_version": "before presentation-only follow-up",
       "ui_sha256_lf": {
@@ -95,7 +95,7 @@
     {
       "file": "browser-run.jpg",
       "description": "The browser-created Dijkstra run succeeded with 975 samples over 19.51 seconds; its downloaded evidence is independently reconciled.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:49:38.631846+00:00",
       "ui_version": "before presentation-only follow-up",
       "ui_sha256_lf": {
@@ -106,7 +106,7 @@
     {
       "file": "recovery.jpg",
       "description": "Observed stall/recovery: first action aborts with progress error 105; a new plan and second action succeed after the authored stall is removed.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:49:50.656434+00:00",
       "ui_version": "before presentation-only follow-up",
       "ui_sha256_lf": {
@@ -117,7 +117,7 @@
     {
       "file": "tf-loss.jpg",
       "description": "The TF-loss event selected at 4.47 seconds (sample 224 of 451), showing withheld transforms/odometry and the observed progress abort.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:50:07.885623+00:00",
       "ui_version": "before presentation-only follow-up",
       "ui_sha256_lf": {
@@ -128,7 +128,7 @@
     {
       "file": "cancellation.jpg",
       "description": "First actual browser cancellation: 740 samples, 317 evidence events, action status 5 and 1.592 m remaining goal distance.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:51:41.134624+00:00",
       "ui_version": "before presentation-only follow-up",
       "ui_sha256_lf": {
@@ -139,7 +139,7 @@
     {
       "file": "mobile.jpg",
       "description": "390 by 844 requested viewport, 375 px document without overflow; the browser-created Dijkstra result is identified by its Local short ID.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:54:43.201416+00:00",
       "ui_version": "after presentation corrections",
       "ui_sha256_lf": {
@@ -151,7 +151,7 @@
     {
       "file": "legacy.jpg",
       "description": "Original grid planner in its dark custom-font view: Slow terrain, Dijkstra, 1 by 1 footprint and diagonal moves; 268 expansions, 21 moves, cost 24.728.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:53:58.575725+00:00",
       "ui_version": "after presentation corrections",
       "ui_sha256_lf": {
@@ -163,7 +163,7 @@
     {
       "file": "cancellation-feedback.jpg",
       "description": "Second actual browser cancellation with the configuration drawer left open: terminal feedback confirms verified cancelled evidence.",
-      "capture_method": "Actual root CUA viewport screenshot of the running application",
+      "capture_method": "Actual browser viewport screenshot of the running application",
       "saved_utc": "2026-11-30T01:55:38.605753+00:00",
       "ui_version": "after presentation corrections",
       "ui_sha256_lf": {

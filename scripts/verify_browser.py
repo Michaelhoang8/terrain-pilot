@@ -203,7 +203,7 @@ def main():
                             "viewport": geometry,
                             "new_run_id": run,
                             "console_errors": errors,
-                            "scope": "Real source map and actual ROS action data; separate from parent CUA screenshots.",
+                            "scope": "Real source map and actual ROS action data; separate from browser screenshots.",
                         },
                         indent=2,
                     )
