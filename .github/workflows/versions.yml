@@ -1,0 +1,9 @@
+name: List available Nav2 packages
+on: {push: {branches: [nav2-refresh]}}
+permissions: {contents: read}
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          docker run --rm ros:jazzy-ros-base-noble@sha256:5147d3ae250ce754afd399f6bfec15b33dd4e473ca357e30432a3182031bfad6 bash -c 'apt-get update >/dev/null && for p in planner controller navfn-planner regulated-pure-pursuit-controller; do apt-cache madison ros-jazzy-nav2-$p; done'
