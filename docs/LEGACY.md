@@ -1,10 +1,7 @@
-> Historical documentation for the preserved original grid planner at `/legacy`. The new workbench is described in the repository README. Historical browser counts below refer to that original implementation.
-
 # Terrain Pilot
 
 A browser-based robotics planning lab with weighted terrain, square-footprint obstacle clearance, deterministic A* and Dijkstra searches, and replayable expansion traces.
 
-![Terrain Pilot](planner.png)
 
 ## Run
 

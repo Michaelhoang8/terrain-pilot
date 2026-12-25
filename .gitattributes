@@ -10,8 +10,9 @@ sources/nav2/package.xml -text
 sources/nav2/tb3_sandbox.yaml -text
 sources/nav2/Apache-2.0.txt -text -whitespace
 web/fonts/*OFL.txt -text -whitespace
-evidence/ci/** -text -whitespace
 evidence/method-snapshots/** -text -whitespace
-evidence/linux-user-proof/** -text -whitespace
-evidence/acceptance-lifecycle/** -text -whitespace
 container/nav2.yaml -whitespace
+*.webp binary
+*.woff2 binary
+*.gz binary
+trails/page/*OFL.txt -text -whitespace

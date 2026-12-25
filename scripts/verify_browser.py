@@ -69,7 +69,7 @@ def main():
                 expect(page.locator("#outcome")).to_have_text("succeeded")
                 expect(page.locator("#position")).to_contain_text("x ")
                 assert page.evaluate(
-                    "document.fonts.check('16px \"Mona Sans\"') && document.fonts.check('16px Michroma')"
+                    "document.fonts.check('16px Karla') && document.fonts.check('16px Lilita')"
                 )
                 assert page.locator("#runs option").count() == 8
                 assert page.locator("#map").evaluate(
@@ -81,7 +81,7 @@ def main():
                 page.locator("#compare").check()
                 page.screenshot(path=str(OUTPUT / "overview.png"))
                 page.locator("#scrub").fill("0")
-                expect(page.locator("#sample-state")).to_contain_text("Sample 1 /")
+                expect(page.locator("#sample-state")).to_contain_text("Moment 1 of")
                 page.locator("#play").click()
                 expect(page.locator("#scrub")).not_to_have_value("0")
                 page.locator("#play").click()
@@ -92,16 +92,16 @@ def main():
                 page.locator("#runs").select_option("stall-recovery")
                 expect(page.locator("#outcome")).to_have_text("succeeded")
                 page.locator("#inspect-open").click()
-                expect(page.locator("#attempts")).to_contain_text("Attempt 1 · Aborted")
+                expect(page.locator("#attempts")).to_contain_text("Try 1: Gave up")
                 expect(page.locator("#attempts")).to_contain_text(
-                    "Attempt 2 · Succeeded"
+                    "Try 2: Succeeded"
                 )
                 page.screenshot(path=str(OUTPUT / "recovery.png"))
                 page.locator("#inspect-close").click()
                 page.locator("#runs").select_option("tf-loss")
                 expect(page.locator("#outcome")).to_have_text("controller failed")
                 expect(page.locator("#transform")).to_have_text(
-                    "TF + odometry withheld"
+                    "Not told where it is"
                 )
                 page.screenshot(path=str(OUTPUT / "tf-loss.png"))
                 checks.append(
@@ -159,7 +159,7 @@ def main():
                     "href", f"/api/runs/{run}/export"
                 )
                 expect(page.locator("#runs option:checked")).to_contain_text(
-                    "Local " + run[:8]
+                    "yours " + run[:8]
                 )
                 geometry = page.evaluate(
                     "() => { const s=document.querySelector('#runs').getBoundingClientRect(); return {width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,selectLeft:s.left,selectRight:s.right}; }"
@@ -183,14 +183,21 @@ def main():
                 )
                 page.goto(base + "/legacy")
                 page.evaluate("document.fonts.ready")
-                assert "Mona Sans" in page.locator("body").evaluate(
+                assert "Karla" in page.locator("body").evaluate(
                     "node=>getComputedStyle(node).fontFamily"
                 )
                 page.screenshot(path=str(OUTPUT / "legacy.png"))
+                page.goto(base + "/trails/")
+                page.get_by_role("button", name="Remember the rooms").click()
+                expect(page.locator("#say")).to_contain_text("table legs")
+                page.get_by_role("button", name="Do it for me").click()
+                expect(page.locator("#miss")).to_contain_text("Got it", timeout=15000)
+                page.screenshot(path=str(OUTPUT / "trails.png"))
+                checks.append("the lost robot's map and its puzzle work")
                 assert not errors, errors
                 assert not [r for r in network if r["status"] >= 400], network
                 checks.append(
-                    "Dark custom-font legacy loads; no unexpected JS/HTTP/console errors"
+                    "The grid planner loads; no unexpected JS/HTTP/console errors"
                 )
                 context.close()
                 browser.close()

@@ -3,38 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Terrain Pilot</title>
+    <title>Drive replay</title>
     <link rel="stylesheet" href="/web/style.css" />
     <script type="module" src="/web/app.js"></script>
   </head>
   <body>
     <header class="masthead">
-      <a class="brand" href="/">Terrain Pilot</a>
+      <a class="brand" href="/">Drive replay</a>
       <label class="run-choice"
-        >Recorded run
-        <select id="runs" aria-label="Recorded navigation run"></select
+        >Drive
+        <select id="runs" aria-label="Drive"></select
       ></label>
       <span id="outcome" class="outcome">Loading</span>
-      <button id="inspect-open" aria-expanded="false">Inspect</button>
-      <button id="configure-open" class="primary">Configure run</button>
+      <button id="inspect-open" aria-expanded="false">Details</button>
+      <button id="configure-open" class="primary">New drive</button>
     </header>
     <main>
       <p id="notice" role="status" hidden></p>
       <section class="spatial" aria-label="Navigation map and recorded robot movement">
         <div class="map-heading">
-          <span>TB3 Sandbox</span><span id="map-meta">Nav2 occupancy map · 0.05 m / cell</span>
+          <span>A robot finds its way across a small test arena</span>
         </div>
         <div class="map-wrap">
           <canvas
             id="map"
             tabindex="0"
-            aria-label="Recorded navigation path on the source occupancy map"
+            aria-label="The robot’s path on the map"
           ></canvas>
           <div class="map-tools">
-            <button id="fit">Fit map</button
-            ><label><input id="show-plan" type="checkbox" checked /> Plan</label
-            ><label><input id="show-trail" type="checkbox" checked /> Motion</label
-            ><label><input id="compare" type="checkbox" /> Compare planner</label>
+            <button id="fit">Reset view</button
+            ><label><input id="show-plan" type="checkbox" checked /> Planned</label
+            ><label><input id="show-trail" type="checkbox" checked /> Driven</label
+            ><label><input id="compare" type="checkbox" /> Other planner</label>
           </div>
           <div class="position-readout">
             <span id="position">—</span><span id="transform">—</span>
@@ -42,19 +42,19 @@
         </div>
         <div class="map-caption">
           <span class="key"
-            ><i class="planned"></i> Nav2 plan <i class="motion"></i> Authored plant pose
-            <i class="obstacle"></i> Blocked / unknown</span
-          ><span>ROS 2 middleware · simulated motion</span>
+            ><i class="planned"></i> Planned <i class="motion"></i> Driven
+            <i class="obstacle"></i> Wall</span
+          ><span>Real ROS 2 navigation, simulated wheels</span>
         </div>
       </section>
       <section class="transport" aria-labelledby="timeline-title">
         <div class="transport-heading">
-          <h1 id="timeline-title">Execution timeline</h1>
+          <h1 id="timeline-title">Speed</h1>
           <span id="clock">—</span><button id="play" disabled>Play</button
           ><button id="start" disabled>Start</button
-          ><a id="export" aria-disabled="true">Evidence JSON</a>
+          ><a id="export" aria-disabled="true">Save (JSON)</a>
         </div>
-        <canvas id="timeline" aria-label="Observed linear velocity and action events"></canvas>
+        <canvas id="timeline" aria-label="Speed over time, with what went wrong"></canvas>
         <input
           type="range"
           id="scrub"
@@ -62,76 +62,68 @@
           max="1"
           value="0"
           disabled
-          aria-label="Recorded sample"
+          aria-label="Moment in the drive"
         />
         <div class="timeline-footer">
-          <span id="sample-state">No verified run selected</span><span id="duration">—</span>
+          <span id="sample-state">Nothing selected</span><span id="duration">—</span>
         </div>
       </section>
-      <section class="run-summary" aria-label="Selected run facts"><dl id="facts"></dl></section>
+      <section class="run-summary" aria-label="About this drive"><dl id="facts"></dl></section>
     </main>
-    <aside id="inspector" hidden aria-label="Run inspector">
+    <aside id="inspector" hidden aria-label="Details">
       <div class="drawer-heading">
-        <h2>Inspection</h2>
-        <button id="inspect-close" aria-label="Close inspector">Close</button>
+        <h2>Details</h2>
+        <button id="inspect-close" aria-label="Close details">Close</button>
       </div>
-      <nav aria-label="Inspection view">
-        <button data-panel="route" aria-pressed="true">Route</button
+      <nav aria-label="Details shown">
+        <button data-panel="route" aria-pressed="true">Tries</button
         ><button data-panel="events" aria-pressed="false">Events</button
-        ><button data-panel="source" aria-pressed="false">Source</button>
+        ><button data-panel="source" aria-pressed="false">Made with</button>
       </nav>
       <div id="route-panel">
-        <h3>Action attempts</h3>
+        <h3>Tries</h3>
         <div id="attempts"></div>
-        <h3>Selected sample</h3>
+        <h3>This moment</h3>
         <dl id="sample"></dl>
       </div>
       <div id="events-panel" hidden><ol id="events"></ol></div>
       <div id="source-panel" hidden>
-        <h3>Source and execution</h3>
+        <h3>Made with</h3>
         <dl id="source"></dl>
-        <p>
-          The map is a publisher-provided simulation fixture. Motion uses an authored ideal
-          differential-drive plant with perfect odometry. Nav2 planner and controller actions
-          execute through actual ROS 2 middleware.
-        </p>
-        <p>
-          No physical robot, perception, SLAM, production deployment or safety certification is
-          claimed.
-        </p>
+        <p>The planner and the driver are the real Nav2 programs, talking over real ROS 2. The robot is a simple simulated circle that always knows exactly where it is.</p>
         <a
           href="https://github.com/ros-navigation/navigation2/tree/c7046550547d382a5186d106b0895eda02485d7c/nav2_bringup/maps"
           target="_blank"
           rel="noreferrer"
-          >Pinned map source</a
+          >The map</a
         >
       </div>
     </aside>
     <dialog id="settings">
       <form id="run-form">
         <div class="drawer-heading">
-          <h2>Configure run</h2>
+          <h2>New drive</h2>
           <button id="settings-close" type="button">Close</button>
         </div>
         <label
-          >Qualification case<select id="scenario">
-            <option value="nominal">Nominal route</option>
-            <option value="progress-timeout">Progress allowance too short</option>
-            <option value="stall-recovery">Actuator stall and recovery</option>
-            <option value="tf-loss">TF / odometry publisher loss</option>
-            <option value="cancel">Timed action cancellation</option>
-            <option value="deadline">Supervisor deadline</option>
-            <option value="blocked-goal">Blocked goal</option>
+          >What happens<select id="scenario">
+            <option value="nominal">Nothing goes wrong</option>
+            <option value="progress-timeout">It’s told to hurry too much</option>
+            <option value="stall-recovery">The wheels stall, then it tries again</option>
+            <option value="tf-loss">It stops hearing where it is</option>
+            <option value="cancel">Someone cancels it</option>
+            <option value="deadline">It runs out of time</option>
+            <option value="blocked-goal">The goal is inside a wall</option>
           </select></label
         >
         <label
-          >NavFn planner<select id="planner">
-            <option>AStar</option>
+          >Route planner<select id="planner">
+            <option value="AStar">A*</option>
             <option>Dijkstra</option>
           </select></label
         >
         <fieldset>
-          <legend>Start · metres</legend>
+          <legend>Start, in metres</legend>
           <label
             >X<input
               id="start-x"
@@ -146,7 +138,7 @@
           /></label>
         </fieldset>
         <fieldset>
-          <legend>Goal · metres</legend>
+          <legend>Goal, in metres</legend>
           <label
             >X<input
               id="goal-x"
@@ -160,15 +152,12 @@
             >Y<input id="goal-y" type="number" step="0.05" min="-3" max="3" value="1.5" required
           /></label>
         </fieldset>
-        <p>
-          One local ROS 2 container. Two CPU limit, 768 MiB, isolated network. Full navigation may
-          take about 30 seconds.
-        </p>
-        <button class="primary" id="submit">Run qualification</button>
-        <button type="button" id="cancel" disabled>Cancel selected run</button>
+        <p>Runs in Docker on your computer, with no network. A full drive takes about 30 seconds.</p>
+        <button class="primary" id="submit">Drive</button>
+        <button type="button" id="cancel" disabled>Cancel this drive</button>
         <p id="settings-status" role="status"></p>
       </form>
     </dialog>
-    <footer><span>Nav2 · Apache 2.0 map</span><a href="/legacy">Original grid planner</a></footer>
+    <footer><a href="/trails/">The robot that lost its way</a><a href="/legacy">Draw your own map</a></footer>
   </body>
 </html>

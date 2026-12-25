@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Terrain Pilot</title>
+    <title>Draw your own map</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="/web/legacy.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
     <header>
-      <h1>Terrain Pilot</h1>
+      <h1>Draw your own map</h1>
       <nav>
-        <a href="/">ROS 2 workbench</a>
+        <a href="/">Drive replay</a>
         <button id="edit-open">Map tools</button><button id="analysis-open">Route details</button
         ><button id="files-open">Files</button>
       </nav>
@@ -33,7 +33,7 @@
             <option value="dijkstra">Dijkstra</option>
           </select></label
         ><label
-          >Footprint<select id="clearance">
+          >Robot size<select id="clearance">
             <option value="0">1 × 1 cell</option>
             <option value="1">3 × 3 cells</option>
             <option value="2">5 × 5 cells</option>
@@ -71,13 +71,13 @@
       </div>
       <div class="legend">
         <span><i class="start"></i>Start</span><span><i class="goal"></i>Goal</span
-        ><span><i class="wall"></i>Obstacle</span
-        ><span><i class="clearance"></i>Footprint exclusion</span
-        ><span><i class="visited"></i>Expanded</span><span><i class="frontier"></i>Discovered</span>
+        ><span><i class="wall"></i>Wall</span
+        ><span><i class="clearance"></i>Too tight for the robot</span
+        ><span><i class="visited"></i>Looked at</span><span><i class="frontier"></i>Next in line</span>
       </div>
       <div class="playback">
         <button id="replay">Replay search</button><button id="step">Step</button
-        ><button id="pause" disabled>Pause</button><label for="progress">Expansion</label
+        ><button id="pause" disabled>Pause</button><label for="progress">Squares looked at</label
         ><input id="progress" type="range" min="0" max="1" value="0" /><output id="position"
           >0 / 0</output
         >

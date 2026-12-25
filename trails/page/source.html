@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The robot that lost its way</title>
+<style>
+@font-face{font-family:Lilita;src:url(data:font/woff2;base64,@@SHOW@@)}
+@font-face{font-family:Karla;font-weight:200 800;src:url(data:font/woff2;base64,@@TEXT@@)}
+:root{--spruce:#1f5b4a;--deep:#164437;--sky:#bfe4f6;--ink:#14213d;--lift:#e4322b;--sun:#ffc629;--blue:#1565c0;--green:#2f9e44}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 Karla,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:Lilita,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(42px,6.4vw,84px);color:var(--lift)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+p{max-width:62ch}
+header{background:var(--sky);position:relative;overflow:hidden;padding:30px 0 172px}
+header .wrap{position:relative;z-index:1}
+header p{font-size:21px;margin:10px 0 0;max-width:56ch}
+header svg{position:absolute;left:0;bottom:-1px;width:100%;height:190px}
+.map{background:var(--spruce);padding:0 0 30px}
+.map .wrap{display:grid;grid-template-columns:310px minmax(0,1fr);gap:26px;align-items:start}
+.signs{display:grid;gap:12px}
+button{font:700 17px/1.25 Karla,sans-serif;color:var(--ink);cursor:pointer;border-radius:8px;border:0}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.sign{background:#fff;padding:13px 15px;text-align:left;display:grid;grid-template-columns:38px 1fr;gap:0 13px;align-items:center;border:5px solid #fff}
+.sign svg{width:38px;height:38px;grid-row:1/3}
+.sign b{font:400 23px/1.1 Lilita,sans-serif}
+.sign span{font-weight:500;font-size:16px}
+.sign[aria-pressed=true]{border-color:var(--sun)}
+.bar{display:flex;align-items:center;gap:14px;color:#fff;margin-top:12px;font-weight:600}
+.bar input,.pull input{flex:1;min-width:0;accent-color:var(--sun);height:28px}
+.bar button,.pull button,.hand button{background:var(--sun);padding:12px 20px}
+.bar output{min-width:92px;text-align:right}
+canvas{display:block;width:100%;border-radius:10px;touch-action:pan-y}
+.say{color:#fff;font-size:19px;margin:18px 0 0}
+.hand{padding:56px 0}
+.hand .wrap,.rope .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:center}
+#fit{background:var(--sky);touch-action:none;cursor:grab}
+.score{font:400 64px/1 Lilita,sans-serif;margin:18px 0 4px}
+.score small{font:500 18px Karla,sans-serif;display:block;margin-top:6px}
+.meter{height:20px;background:#d9e2ea;border-radius:10px;overflow:hidden;max-width:420px}
+.meter i{display:block;height:100%;background:var(--lift)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.row .plain{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.row .plain[aria-pressed=true]{background:var(--ink);color:#fff}
+.rope{background:var(--spruce);color:#fff;padding:52px 0}
+.pull{display:flex;gap:14px;align-items:center;margin-top:18px}
+.last{padding:52px 0;background:var(--sky)}
+.last .wrap{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start}
+summary{font-weight:700;cursor:pointer;font-size:20px}
+li{margin:9px 0}ul{padding-left:20px}
+a{color:inherit}
+@media(max-width:900px){
+.wrap{padding:0 16px}
+.map .wrap,.hand .wrap,.rope .wrap,.last .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
+.map .show{order:-1}
+header{padding-bottom:84px}header svg{height:110px}
+.sign{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>The robot that lost its way</h1>
+<p>It drove round a lab in Seattle for 45 minutes, counting its own wheel turns to know where it was. That went badly. Two better ways to keep track, on the same drive:</p>
+</div>
+<svg viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 190V120L150 40l90 52 120-88 170 108 110-60 160 78 150-118 140 96 90-44 260 96v30z"/><path fill="#d6ecf7" d="M360 4l170 108-96-24-30 26zM950 32l140 96-84-18-22 22zM150 40l90 52-58-6-18 16z"/><path fill="#1f5b4a" d="M0 190V160l14-26 14 26l14-33 14 33l14-19 14 19l14-26 14 26l14-33 14 33l14-19 14 19l14-26 14 26l14-33 14 33l14-19 14 19l14-26 14 26l14-33 14 33l14-19 14 19l14-27 14 27l14-33 14 33l14-19 14 19l14-27 14 27l14-33 14 33l14-19 14 19l14-27 14 27l14-32 14 32l14-19 14 19l14-27 14 27l14-32 14 32l14-19 14 19l14-27 14 27l14-32 14 32l14-19 14 19l14-27 14 27l14-32 14 32l14-19 14 19l14-27 14 27l14-32 14 32l14-18 14 18l14-27 14 27l14-32 14 32l14-18 14 18l14-28 14 28l14-32 14 32l14-18 14 18l14-28 14 28l14-32 14 32l14-18 14 18l14-28 14 28l14-32 14 32l14-18 14 18l14-28 14 28l14-32 14 32l14-18 14 18l14-28 14 28l14-32 14 32l14-18 14 18l14-28 14 28V190z"/></svg>
+</header>
+<section class="map"><div class="wrap">
+<div><div class="signs" id="signs"></div><p class="say" id="say"></p></div>
+<div class="show"><canvas id="map" width="1840" height="1240" role="img" aria-label="The map the robot would draw"></canvas>
+<div class="bar"><button id="play">Drive</button><input id="time" type="range" aria-label="Moment in the drive"><output id="when"></output></div></div>
+</div></section>
+<section class="hand"><div class="wrap">
+<canvas id="fit" width="1300" height="980" tabindex="0" role="application" aria-label="Two laser sweeps. Arrow keys move the red one, Q and E turn it."></canvas>
+<div><h2>Line up the walls yourself</h2>
+<p>A laser sweep is a ring of dots where the light hit something. Blue is one moment and red is another. Drag the red one until the walls match, and you know how far the robot moved.</p>
+<p class="score"><span id="percent"></span><small id="miss"></small></p>
+<div class="meter"><i id="meter"></i></div>
+<div class="row"><button class="plain" id="left" aria-label="Turn left">Turn ↺</button><button class="plain" id="right" aria-label="Turn right">Turn ↻</button><button id="solve">Do it for me</button></div>
+<div class="row" id="puzzles"></div></div>
+</div></section>
+<section class="rope"><div class="wrap">
+<div><h2>Then pull it tight</h2>
+<p>Matching walls still drifts a little with every step. By the second lap, the same hallway sits in two places.</p>
+<p>So the robot watches for rooms it has seen before. Each yellow string ties two visits to one spot. There are <span id="ties"></span> of them. Pull them all at once and the whole drive settles into place.</p>
+<div class="pull"><button id="tug">Pull</button><input id="tight" type="range" min="0" max="100" value="0" aria-label="How tight"></div></div>
+<canvas id="rope" width="1300" height="1240" role="img" aria-label="The map bending into shape"></canvas>
+</div></section>
+<section class="last"><div class="wrap">
+<div><h2>How good is that?</h2>
+<p>People at the University of Freiburg checked <span id="checked"></span> of the robot’s moves by hand. Against those, remembering rooms is off by <span id="best"></span> on average.</p>
+<p>In 2009 they scored three well-known methods on this same drive. The closest was off by 3.1 cm.</p></div>
+<details open><summary>Good to know</summary><ul>
+<li>This is called SLAM, for working out where you are and drawing the map at the same time. Robot vacuums and warehouse robots do it.</li>
+<li>It all runs from a single laser that sweeps 180° at one height. Anything above or below is invisible.</li>
+<li>The wheels aren’t broken. A turn that’s off by one degree puts you 17 cm out after ten metres, and they add up.</li>
+<li>The map was worked out before you opened this page. It takes about a minute.</li>
+<li>“Off by” compares moves between pairs of moments, some seconds apart and some a whole lap. Counting wheels does fine on the short ones.</li>
+<li>The recording is Dieter Fox’s, from the Intel Research Lab, and it’s in the public domain.</li>
+</ul></details>
+</div></section>
+<script type="application/json" id="trip">@@DATA@@</script>
+<script type="text/plain" id="sweeps">@@SWEEPS@@</script>
+<script type="module">
+@@CODE@@
+</script>
+</body>
+</html>

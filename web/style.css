@@ -1,24 +1,24 @@
 @font-face {
-  font-family: Michroma;
-  src: url('/web/fonts/michroma-Michroma-Regular.ttf') format('truetype');
+  font-family: "Lilita";
+  src: url("/web/fonts/Lilita.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
-  font-family: 'Mona Sans';
-  src: url('/web/fonts/monasans-MonaSans%5Bwdth%2Cwght%5D.ttf') format('truetype');
-  font-weight: 200 900;
+  font-family: "Karla";
+  src: url("/web/fonts/Karla.woff2") format("woff2");
+  font-weight: 200 800;
   font-display: swap;
 }
 :root {
-  color-scheme: dark;
-  --bg: #0e181a;
-  --panel: #142123;
-  --line: #334344;
-  --ink: #e4ece7;
-  --muted: #a7bbb4;
-  --route: #e7b166;
-  --mint: #a8d9c4;
-  --danger: #eb977f;
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --line: #9db5ad;
+  --ink: #14213d;
+  --muted: #4c6159;
+  --route: #c22319;
+  --mint: #1f5b4a;
+  --danger: #c22319;
 }
 * {
   box-sizing: border-box;
@@ -28,7 +28,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    16px/1.5 'Mona Sans',
+    18.5px/1.5 Karla,
     sans-serif;
 }
 button,
@@ -46,7 +46,7 @@ button,
 select,
 input {
   border: 1px solid var(--line);
-  background: #1a292b;
+  background: #ffffff;
   color: var(--ink);
   border-radius: 3px;
 }
@@ -62,9 +62,9 @@ button:disabled {
   cursor: default;
 }
 button[aria-pressed='true'] {
-  background: #344442;
+  background: #eaf6fc;
   color: var(--mint);
-  border-color: #718a80;
+  border-color: #9db5ad;
 }
 a {
   color: var(--mint);
@@ -94,7 +94,7 @@ input[type='range'] {
 .primary {
   background: var(--mint);
   border-color: var(--mint);
-  color: #112220;
+  color: #ffffff;
   font-weight: 650;
 }
 .masthead {
@@ -106,7 +106,7 @@ input[type='range'] {
 }
 .brand {
   font:
-    18px Michroma,
+    18.5px Lilita,
     sans-serif;
   color: var(--ink);
   white-space: nowrap;
@@ -117,16 +117,16 @@ input[type='range'] {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 13px;
+  font-size: 15.6px;
   color: var(--muted);
 }
 .run-choice select {
   min-width: 0;
   max-width: 310px;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .outcome {
-  font-size: 13px;
+  font-size: 15.6px;
   white-space: nowrap;
   color: var(--mint);
 }
@@ -140,7 +140,7 @@ main {
   justify-content: space-between;
   gap: 15px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15.6px;
   margin-bottom: 10px;
 }
 .map-heading > span:first-child {
@@ -150,7 +150,7 @@ main {
 .map-wrap {
   position: relative;
   border: 1px solid var(--line);
-  background: #101b1d;
+  background: #ffffff;
   height: min(69vh, 730px);
   min-height: 430px;
   overflow: hidden;
@@ -168,14 +168,14 @@ main {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #102022ed;
+  background: #ffffffed;
   padding: 7px 11px;
-  border: 1px solid #43554f;
-  font-size: 13px;
+  border: 1px solid #9db5ad;
+  font-size: 15.6px;
 }
 .map-tools button {
   padding: 4px 9px;
-  font-size: 13px;
+  font-size: 15.6px;
 }
 .map-tools label {
   display: flex;
@@ -189,9 +189,9 @@ main {
   display: flex;
   gap: 18px;
   flex-wrap: wrap;
-  background: #0e181aea;
+  background: #ffffffea;
   padding: 7px 12px;
-  font-size: 13px;
+  font-size: 15.6px;
   font-variant-numeric: tabular-nums;
 }
 .position-readout span + span {
@@ -203,7 +203,7 @@ main {
   gap: 16px;
   margin: 10px 0 22px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
 }
 .key {
   display: flex;
@@ -219,12 +219,12 @@ main {
   margin-left: 8px;
 }
 .key .planned {
-  background: var(--mint);
+  background: #1565c0;
 }
 .key .obstacle {
   height: 9px;
   width: 9px;
-  background: #738c81;
+  background: #14213d;
 }
 .transport {
   border-top: 1px solid var(--line);
@@ -236,17 +236,17 @@ main {
   gap: 16px;
 }
 .transport-heading h1 {
-  font-size: 16px;
+  font-size: 18.5px;
   font-weight: 600;
   margin: 0 auto 0 0;
 }
 .transport-heading a {
-  font-size: 14px;
+  font-size: 16.8px;
 }
 #clock {
   font-variant-numeric: tabular-nums;
   color: var(--route);
-  font-size: 14px;
+  font-size: 16.8px;
 }
 #timeline {
   display: block;
@@ -265,7 +265,7 @@ main {
   justify-content: space-between;
   gap: 15px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   margin-top: 7px;
 }
 .run-summary dl {
@@ -280,7 +280,7 @@ main {
   min-width: 100px;
 }
 dt {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   margin-bottom: 5px;
 }
@@ -292,9 +292,9 @@ dd {
 #notice {
   border-left: 3px solid var(--danger);
   padding: 10px 15px;
-  background: #302320;
-  color: #f5d5c9;
-  font-size: 14px;
+  background: #eaf6fc;
+  color: #c22319;
+  font-size: 16.8px;
 }
 #inspector {
   position: fixed;
@@ -303,8 +303,8 @@ dd {
   top: 0;
   bottom: 0;
   width: min(450px, 100%);
-  background: #182628;
-  border-left: 1px solid #5a6c65;
+  background: #ffffff;
+  border-left: 1px solid #9db5ad;
   padding: 24px;
   overflow: auto;
   box-shadow: -20px 0 50px #0005;
@@ -317,7 +317,7 @@ dd {
   margin-bottom: 24px;
 }
 .drawer-heading h2 {
-  font-size: 18px;
+  font-size: 18.5px;
   margin: 0;
   font-weight: 600;
 }
@@ -330,7 +330,7 @@ dd {
   flex: 1;
 }
 h3 {
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--muted);
   font-weight: 600;
   margin: 22px 0 12px;
@@ -343,14 +343,14 @@ h3 {
   padding: 9px 0;
 }
 #inspector dt {
-  font-size: 13px;
+  font-size: 15.6px;
   margin: 0;
 }
 #inspector dd {
-  font-size: 14px;
+  font-size: 16.8px;
 }
 #inspector p {
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--muted);
 }
 .attempt {
@@ -376,17 +376,17 @@ h3 {
   border: 0;
   padding: 0;
   background: transparent;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 #events time {
   display: block;
   color: var(--route);
-  font-size: 12px;
+  font-size: 15px;
 }
 #events code {
   display: block;
   font:
-    12px/1.5 'Mona Sans',
+    15px/1.5 Karla,
     sans-serif;
   color: var(--muted);
   overflow-wrap: anywhere;
@@ -402,8 +402,8 @@ dialog {
   width: min(470px, 100%);
   max-width: 100%;
   border: 0;
-  border-left: 1px solid #61766b;
-  background: #19282a;
+  border-left: 1px solid #9db5ad;
+  background: #ffffff;
   color: var(--ink);
   padding: 25px;
 }
@@ -415,11 +415,11 @@ dialog form > label {
   gap: 7px;
   margin: 17px 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16.8px;
 }
 dialog select {
   width: 100%;
-  font-size: 16px;
+  font-size: 18.5px;
 }
 fieldset {
   border: 1px solid var(--line);
@@ -432,15 +432,15 @@ fieldset label {
   min-width: 0;
   flex: 1;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15.6px;
 }
 legend {
   padding: 0 6px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15.6px;
 }
 dialog p {
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--muted);
 }
 dialog .primary {
@@ -455,7 +455,7 @@ footer {
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
 }
 [hidden] {
   display: none !important;
@@ -488,20 +488,20 @@ footer {
     padding: 16px;
   }
   .brand {
-    font-size: 16px;
+    font-size: 18.5px;
   }
   .outcome {
-    font-size: 12px;
+    font-size: 15px;
   }
   .masthead > button {
-    font-size: 13px;
+    font-size: 15.6px;
     padding: 7px 10px;
   }
   main {
     padding: 15px 16px 0;
   }
   .map-heading {
-    font-size: 12px;
+    font-size: 15px;
     flex-wrap: wrap;
   }
   .map-wrap {
@@ -515,7 +515,7 @@ footer {
     gap: 8px;
     flex-wrap: wrap;
     padding: 7px;
-    font-size: 12px;
+    font-size: 15px;
   }
   .map-tools label:last-child {
     width: 100%;
@@ -525,12 +525,12 @@ footer {
     right: 8px;
     bottom: 46px;
     gap: 3px;
-    font-size: 12px;
+    font-size: 15px;
     flex-direction: column;
   }
   .map-caption {
     flex-direction: column;
-    font-size: 12px;
+    font-size: 15px;
     gap: 6px;
   }
   .key {
@@ -541,15 +541,15 @@ footer {
     gap: 10px;
   }
   .transport-heading h1 {
-    font-size: 14px;
+    font-size: 16.8px;
   }
   .transport-heading a {
     width: 100%;
-    font-size: 13px;
+    font-size: 15.6px;
   }
   .transport-heading button {
     padding: 6px 10px;
-    font-size: 13px;
+    font-size: 15.6px;
   }
   .timeline-footer {
     flex-direction: column;
@@ -559,7 +559,7 @@ footer {
     gap: 18px 24px;
   }
   .run-summary dd {
-    font-size: 15px;
+    font-size: 18px;
   }
   footer {
     padding: 22px 16px;
@@ -576,3 +576,12 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+h1, h2, .brand { font-family: Lilita, sans-serif; font-weight: 400; letter-spacing: 0; }
+button.primary, .primary { background: #ffc629; color: #14213d; border-color: #ffc629; }
+button[aria-pressed='true'] { background: #14213d; color: #fff; border-color: #14213d; }
+
+.masthead { background: #bfe4f6; border-bottom: 10px solid #1f5b4a; }
+.brand { color: #e4322b; font-size: 34px; text-decoration: none; }
+.map-wrap { background: #1f5b4a; border: 0; }
+.transport-heading h1 { font-size: 26px; font-weight: 400; }

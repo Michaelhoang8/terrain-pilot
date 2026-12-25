@@ -14,11 +14,15 @@ The official ROS image digest and the Nav2 release (1.3.14) are pinned in the [D
 
 The PGM is decoded without resampling. Occupancy conversion and the row flip follow its original YAML profile. Browser rendering changes only visualization colors. The authorship of the plant, fault schedules, recovery sequence and configuration is explicit in each report and Source view.
 
-## Typography and evidence
+## The lost robot
 
-Michroma and Mona Sans are bundled from a pinned Google Fonts commit with original SIL OFL files. [Font provenance](../web/fonts/provenance.json) lists exact bytes and URLs. They are served locally.
+`trails/sweeps.gz` and the wheel positions in `trails/trip.json` come from the Intel Research Lab log recorded by Dieter Fox, in the Radish robotics archive at MIT ([intel_lab](http://hdl.handle.net/1721.1/62287), CC0 1.0). One sweep is kept each time the robot has gone 25 cm or turned 0.2 radians, 2,751 of 13,631.
 
-Source-linked numerical/HTTP/process checks are separate from browser observations. Eleven actual browser captures document workbench interactions, with exact dimensions/hashes and presentation-version chronology in the screenshot manifest and browser-session record. Three actual browser downloads were checked against read-only SQLite history and their original native report/event bytes; the motion oracle was rerun against retained copies. Hosted Chromium evidence is retained only after a completed CI run. No screenshot or animation is presented as robot camera footage or real-world motion.
+The score uses 2,984 hand-checked moves from the University of Freiburg's SLAM benchmark. They aren't copied here. `python -m trails.record intel.clf intel.relations` works everything out again from the two original files. The 2009 score on the page is from Burgard and others, [A Comparison of SLAM Algorithms Based on a Graph of Relations](https://www.ipb.uni-bonn.de/wp-content/papercite-data/pdf/burgard09iros.pdf), Table I.
+
+## Fonts
+
+Lilita One and Karla are bundled with their SIL Open Font Licences.
 
 ## Historical implementation receipts
 

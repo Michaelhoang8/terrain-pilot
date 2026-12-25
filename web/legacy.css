@@ -1,58 +1,58 @@
 @font-face {
-  font-family: Michroma;
-  src: url('/web/fonts/michroma-Michroma-Regular.ttf') format('truetype');
+  font-family: "Lilita";
+  src: url("/web/fonts/Lilita.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
-  font-family: 'Mona Sans';
-  src: url('/web/fonts/monasans-MonaSans%5Bwdth%2Cwght%5D.ttf') format('truetype');
-  font-weight: 200 900;
+  font-family: "Karla";
+  src: url("/web/fonts/Karla.woff2") format("woff2");
+  font-weight: 200 800;
   font-display: swap;
 }
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font:
-    16px/1.6 'Mona Sans',
+    18.5px/1.6 Karla,
     sans-serif;
-  color: #e4ece7;
-  background: #0e181a;
-  --line: #43554f;
-  --muted: #a7bbb4;
+  color: #14213d;
+  background: #ffffff;
+  --line: #9db5ad;
+  --muted: #4c6159;
 }
 header,
 .planning-bar,
 dialog,
 .comparison > div,
 .comparison > article {
-  background: #182628;
-  color: #e4ece7;
-  border-color: #43554f;
+  background: #ffffff;
+  color: #14213d;
+  border-color: #9db5ad;
 }
 h1,
 dialog > h2,
 dialog summary {
-  font-family: Michroma, sans-serif;
-  color: #d4e7de;
-  font-size: 18px;
+  font-family: Lilita, sans-serif;
+  color: #14213d;
+  font-size: 18.5px;
 }
 button,
 input,
 select,
 .file {
-  background: #233537;
-  color: #dce8e0;
-  border-color: #52695e;
-  font-family: 'Mona Sans', sans-serif;
-  font-size: 14px;
+  background: #eaf6fc;
+  color: #14213d;
+  border-color: #9db5ad;
+  font-family: Karla, sans-serif;
+  font-size: 16.8px;
 }
 button:hover:not(:disabled) {
-  background: #344a45;
+  background: #eaf6fc;
 }
 .primary,
 .primary:hover:not(:disabled) {
-  background: #a8d9c4;
-  color: #112220;
-  border-color: #a8d9c4;
+  background: #1f5b4a;
+  color: #ffffff;
+  border-color: #1f5b4a;
 }
 label,
 .planning-bar .check,
@@ -62,56 +62,73 @@ dialog p,
 td,
 th,
 #status {
-  font-family: 'Mona Sans', sans-serif;
-  font-size: 14px;
-  color: #becfc5;
+  font-family: Karla, sans-serif;
+  font-size: 16.8px;
+  color: #4c6159;
 }
 table,
 th,
 .playback,
 .playback time,
 output {
-  font-family: 'Mona Sans', sans-serif;
-  font-size: 13px;
-  color: #e4ece7;
+  font-family: Karla, sans-serif;
+  font-size: 15.6px;
+  color: #14213d;
 }
 dialog::backdrop {
   background: #0009;
 }
 dialog .close,
 .comparison h3 {
-  color: #e7b166;
+  color: #c22319;
 }
 a {
-  color: #a8d9c4;
-  font-size: 13px;
+  color: #1f5b4a;
+  font-size: 15.6px;
   text-decoration: none;
 }
 canvas {
-  background: #182628;
-  border-color: #43554f;
+  background: #ffffff;
+  border-color: #9db5ad;
   box-shadow: none;
 }
 .canvas-wrap,
 .map-frame {
-  background: #172528;
-  border-color: #43554f;
+  background: #ffffff;
+  border-color: #9db5ad;
 }
 td,
 th {
-  border-color: #43554f;
+  border-color: #9db5ad;
 }
 .legend,
 .legend span,
 .subtitle,
 .hint,
 .instructions {
-  font-size: 12px;
-  color: #b9cbc2;
+  font-size: 15px;
+  color: #4c6159;
 }
 input[type='range'] {
-  accent-color: #e7b166;
+  accent-color: #c22319;
 }
 input[type='range']::-webkit-slider-thumb {
-  border-color: #172528;
+  border-color: #ffffff;
 }
+
+h1, h2, .brand { font-family: Lilita, sans-serif; font-weight: 400; letter-spacing: 0; }
+button.primary, .primary { background: #ffc629; color: #14213d; border-color: #ffc629; }
+button[aria-pressed='true'] { background: #14213d; color: #fff; border-color: #14213d; }
+
+header { background: #bfe4f6; border-bottom: 10px solid #1f5b4a; }
+header h1 { color: #e4322b; font-size: 34px; }
+.legend { font-size: 16px; }
+.legend i { width: 14px; height: 14px; border: 1px solid #14213d; }
+.legend .start { background: #1565c0; }
+.legend .goal { background: #e4322b; }
+.legend .wall { background: #14213d; }
+.legend .clearance { background: #cfdcd7; }
+.legend .visited { background: #bfe4f6; }
+.legend .frontier { background: #ffe29a; }
+header { height: auto; padding-top: 14px; padding-bottom: 14px; }
+main span, main button, main select, main p { font-size: 16px; font-family: Karla, sans-serif; }

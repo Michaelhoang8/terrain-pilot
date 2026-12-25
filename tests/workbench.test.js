@@ -58,7 +58,7 @@ test('old list response cannot replace a newer listing', async () => {
   h.pending[0]([row('old')]);
   await old;
   assert.equal(h.state.runs[0].id, 'new');
-  assert.match(h.$('runs').children[0].textContent, /Local new$/);
+  assert.match(h.$('runs').children[0].textContent, /yours new$/);
 });
 
 test('initial listing does not auto-select over a newer explicit selection', async () => {
@@ -70,8 +70,8 @@ test('initial listing does not auto-select over a newer explicit selection', asy
   await pending;
   assert.deepEqual(h.selections, []);
   assert.equal(h.$('runs').value, 'chosen');
-  assert.match(h.$('runs').children[0].textContent, /Retained$/);
-  assert.match(h.$('runs').children[1].textContent, /Local chosen$/);
+  assert.match(h.$('runs').children[0].textContent, /Nominal, A\*$/);
+  assert.match(h.$('runs').children[1].textContent, /yours chosen$/);
 });
 
 test('unchanged initial selection and completed pending run can auto-load', async () => {
@@ -86,7 +86,7 @@ test('unchanged initial selection and completed pending run can auto-load', asyn
   h.pending.shift()([{ ...row('queued'), outcome: 'cancelled' }]);
   await pending;
   assert.deepEqual(h.selections, ['default', 'queued']);
-  assert.equal(h.$('settings-status').textContent, 'Terminal evidence verified: cancelled.');
+  assert.equal(h.$('settings-status').textContent, 'Finished: cancelled.');
 });
 
 test('cancellation feedback tracks terminal outcomes without attributing another run', () => {
@@ -97,10 +97,10 @@ test('cancellation feedback tracks terminal outcomes without attributing another
     vm.runInContext('updateCancellationFeedback(current)', h.context);
     return h.$('settings-status').textContent;
   };
-  assert.match(update('cancelling'), /awaiting terminal/);
-  assert.equal(update('completed', 'controller_failed'), 'Terminal evidence verified: controller failed.');
-  assert.equal(update('cancelled'), 'Cancelled before execution; no action was started.');
-  assert.match(update('interrupted', undefined, 'Owned runner stopped'), /no verified terminal evidence.*Owned runner stopped/);
+  assert.match(update('cancelling'), /Waiting for the robot/);
+  assert.equal(update('completed', 'controller_failed'), 'Finished: controller failed.');
+  assert.equal(update('cancelled'), 'Cancelled before it started.');
+  assert.match(update('interrupted', undefined, 'Owned runner stopped'), /nothing to show.*Owned runner stopped/);
   h.context.current = { id: 'different', status: 'completed', outcome: 'succeeded' };
   const before = h.$('settings-status').textContent;
   vm.runInContext('updateCancellationFeedback(current)', h.context);

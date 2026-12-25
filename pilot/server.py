@@ -28,6 +28,13 @@ def strict_json(raw):
     )
 
 
+# The lost robot's page is one file with its fonts, data and code inside.
+ONE_FILE = (
+    "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
+    "font-src data:; frame-ancestors 'none'; base-uri 'none'"
+)
+
+
 class Server(ThreadingHTTPServer):
     daemon_threads = True
 
@@ -53,7 +60,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+            ONE_FILE
+            if getattr(self, "whole_page", False)
+            else "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
         )
         if filename:
             self.send_header(
@@ -99,6 +108,7 @@ class Handler(BaseHTTPRequestHandler):
                     )
                 assets = {
                     "/": ("web/index.html", "text/html"),
+                    "/trails/": ("trails/index.html", "text/html"),
                     "/legacy": ("index.html", "text/html"),
                     "/app.js": ("app.js", "text/javascript"),
                     "/core.js": ("core.js", "text/javascript"),
@@ -114,13 +124,14 @@ class Handler(BaseHTTPRequestHandler):
                         )
                     }
                 )
-                for file in (ROOT / "web/fonts").glob("*.ttf"):
+                for file in (ROOT / "web/fonts").glob("*.woff2"):
                     assets["/web/fonts/" + file.name] = (
                         "web/fonts/" + file.name,
-                        "font/ttf",
+                        "font/woff2",
                     )
                 if path in assets:
                     name, kind = assets[path]
+                    self.whole_page = path == "/trails/"
                     return self.send((ROOT / name).read_bytes(), kind)
                 raise KeyError("Unknown resource")
             if self.command == "POST":
