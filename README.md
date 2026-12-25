@@ -30,7 +30,7 @@ Before submitting a new ROS run:
 docker build -f container/Dockerfile -t terrain-pilot-ros:jazzy-v1 .
 ```
 
-The Dockerfile pins the official ROS base digest and four Nav2 package versions. Execution resolves the local image to its immutable ID. If a pinned upstream package becomes unavailable, the build fails; it does not silently select a newer version.
+The Dockerfile pins the official ROS base digest and the Nav2 release, 1.3.14. The ROS package index rebuilds each release every few weeks and removes the older build, so the build date is left open; every run records the exact builds it used. If the release itself is no longer offered, the build fails rather than moving to a newer one.
 
 Each run owns one container: **2 CPU, 768 MiB RAM/swap cap, 192 PIDs, no network, no published ports, read-only root/source**, with only its output directory writable. No existing Docker networks, volumes, contexts, devices or robot addresses are used.
 
@@ -61,6 +61,8 @@ The independent oracle imports no application helpers. It decodes the original P
 Cross-platform core checks and an actual Linux ROS/browser workflow are authored in [CI](.github/workflows/test.yml). Hosted execution status and recordings are reported only after a completed run; local tests are not described as hosted results.
 
 ## Running workbench
+
+The [latest hosted run](https://github.com/Michaelhoang8/terrain-pilot/actions/runs/51694702117) repeated all eight cases on the December 15 builds of Nav2 1.3.14. Every case ended the same way as before, and all 14 altered receipts were rejected. [Run summary](evidence/ci/51694702117/run.json).
 
 The [hosted run 46342895770](https://github.com/Michaelhoang8/terrain-pilot/actions/runs/46342895770) passed all five jobs, including actual ROS navigation, cancellation, owner loss, and Chromium interaction. Watch the [original hosted recording](evidence/ci/46342895770/actual-navigation-evidence/evidence/ci-browser/video/c9c924061e4a1a861a81f16b237265a2.webm) or its [MP4 copy](evidence/ci/46342895770/browser-workflow.mp4). The copy retains all 616 frames and presentation times; [conversion verification](evidence/ci/46342895770/video-conversion.json) records both full decode checks. [Hosted evidence and failure history](docs/CI.md) separate this successful run from the earlier corrections.
 

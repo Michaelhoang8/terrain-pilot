@@ -1,0 +1,113 @@
+{
+  "run_id": 51694702117,
+  "url": "https://github.com/Michaelhoang8/terrain-pilot/actions/runs/51694702117",
+  "commit": "9d8fee2da38fb03510352f43434b7eabceaefed2",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 159801412070,
+      "name": "core (windows-2025, 3.13)",
+      "conclusion": "success"
+    },
+    {
+      "id": 159801412326,
+      "name": "core (ubuntu-24.04, 3.13)",
+      "conclusion": "success"
+    },
+    {
+      "id": 159801412354,
+      "name": "core (ubuntu-24.04, 3.12)",
+      "conclusion": "success"
+    },
+    {
+      "id": 159801412357,
+      "name": "Actual ROS 2 actions and browser",
+      "conclusion": "success"
+    },
+    {
+      "id": 159801412475,
+      "name": "core (windows-2025, 3.12)",
+      "conclusion": "success"
+    }
+  ],
+  "method_sha256": "da7b4992b0b79387a2ff15c8b79eff26bfa22f7d9ec17201aa6dfb7a157394fa",
+  "nav2_packages": {
+    "ros-jazzy-nav2-behavior-tree": "1.3.14-1noble.20261215.171333",
+    "ros-jazzy-nav2-common": "1.3.14-1noble.20261212.153218",
+    "ros-jazzy-nav2-controller": "1.3.14-1noble.20261215.183121",
+    "ros-jazzy-nav2-core": "1.3.14-1noble.20261215.175757",
+    "ros-jazzy-nav2-msgs": "1.3.14-1noble.20261212.153613",
+    "ros-jazzy-nav2-navfn-planner": "1.3.14-1noble.20261215.181204",
+    "ros-jazzy-nav2-planner": "1.3.14-1noble.20261215.181354",
+    "ros-jazzy-nav2-regulated-pure-pursuit-controller": "1.3.14-1noble.20261215.181239",
+    "ros-jazzy-nav2-util": "1.3.14-1noble.20261212.165209",
+    "ros-jazzy-nav2-voxel-grid": "1.3.14-1noble.20261212.153716"
+  },
+  "cases": [
+    {
+      "case": "nominal-astar",
+      "outcome": "succeeded",
+      "run_id": "0038332a-c25a-47ad-b169-10af6cda5676",
+      "samples": 1052,
+      "goal_error_m": 0.07737351083403789,
+      "report_sha256": "0a413ec37ff61941f4fcf62e52feb8220f77855e21f80f756f36dbf2750e9348"
+    },
+    {
+      "case": "nominal-dijkstra",
+      "outcome": "succeeded",
+      "run_id": "9a8e3bb8-85be-44ad-abe5-502ad67a51a0",
+      "samples": 968,
+      "goal_error_m": 0.07821111410513097,
+      "report_sha256": "5856347467b9430299f83363a0ed2071a626fd3800bb7d930d02ee90bd2dce6c"
+    },
+    {
+      "case": "progress-timeout",
+      "outcome": "controller_failed",
+      "run_id": "c7054229-2d7a-4d09-b608-bcf849cd6972",
+      "samples": 249,
+      "goal_error_m": 4.242640687119285,
+      "report_sha256": "a9a10970bcb795321e36224c9cbc6110d00dd20e11fab4cb7b4ddc8a181456b3"
+    },
+    {
+      "case": "stall-recovery",
+      "outcome": "succeeded",
+      "run_id": "6938225b-88e4-4736-ad2f-085138343293",
+      "samples": 1319,
+      "goal_error_m": 0.07706838683111142,
+      "report_sha256": "7aa06fa4ddd7a098c7b7590a54cfcd9cb6445e55239946f75ec0c927ac937214"
+    },
+    {
+      "case": "tf-loss",
+      "outcome": "controller_failed",
+      "run_id": "1203cbb7-76c6-41c9-8233-c30066da25bb",
+      "samples": 446,
+      "goal_error_m": 4.242640687119285,
+      "report_sha256": "89a4e72c307f72d32f957906654d599e288e3919732165f615240ed02597e473"
+    },
+    {
+      "case": "action-cancel",
+      "outcome": "cancelled",
+      "run_id": "d1007ff7-3a63-42b7-80cc-9edf983cfddd",
+      "samples": 242,
+      "goal_error_m": 4.242640687119285,
+      "report_sha256": "74bac720c5731d8dbb25c465ac16f01f6e68456b837b787010b4f1a4a00c97a2"
+    },
+    {
+      "case": "action-deadline",
+      "outcome": "timed_out",
+      "run_id": "476b006b-3df5-44a0-83b7-402783b85454",
+      "samples": 242,
+      "goal_error_m": 4.242640687119285,
+      "report_sha256": "20277e359c84aa6db366b512e6b12d1ca109946264243b1741320dd05f82402d"
+    },
+    {
+      "case": "blocked-goal",
+      "outcome": "planning_failed",
+      "run_id": "a168477c-da3e-47b2-b10b-6a2096b14dc4",
+      "samples": 174,
+      "goal_error_m": 1.5811388300841898,
+      "report_sha256": "e758cc005fc2f6ccd81c6e7d8557e74d9dce3e201158d0537d2b2464afdc00d8"
+    }
+  ],
+  "retention": "Summary read from the job log. The full study files were uploaded to the run as an artifact that GitHub keeps for 14 days; they are not copied here."
+}

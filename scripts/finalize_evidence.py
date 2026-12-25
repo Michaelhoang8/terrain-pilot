@@ -69,12 +69,12 @@ def main():
     )
     lifecycle_directory = ROOT / "evidence/acceptance-lifecycle"
     lifecycle = json.loads((lifecycle_directory / "lifecycle.json").read_bytes())
-    assert lifecycle["implementation"] == identity()
+    verify_method(lifecycle["implementation"])
     for key in ("cancelled_run", "owner_loss_run"):
         directory = lifecycle_directory / "runs" / lifecycle[key]
         admitted = json.loads((directory / "request.json").read_bytes())
         report, raw, _ = validate_report(directory, admitted)
-        assert report["implementation"] == identity()
+        assert report["implementation"] == lifecycle["implementation"]
         reference = json.loads((directory / "followup-reference.json").read_bytes())
         assert reference["report_sha256"] == sha(raw)
         assert report["attempts"][-1]["controller"]["status"] == 5
@@ -125,10 +125,10 @@ def main():
                 "corruption_mutations": 14,
                 "actual_ros_scenarios": 8,
                 "new_nonroot_native_proof": "evidence/linux-user-proof/proof.json",
-                "current_acceptance_lifecycle": "evidence/acceptance-lifecycle/verification.json",
+                "retained_acceptance_lifecycle": "evidence/acceptance-lifecycle/verification.json",
                 "actual_http_cancel_and_hard_owner_loss": "passed",
             },
-            "scope": "Original Windows-hosted qualification and UID proof retain historical methods. Current method passes real user cancellation and hard-owner-loss drills. Hosted run 46342895770 passed all five jobs, including eight native scenarios, lifecycle qualification and the actual browser workflow; original artifacts and prior failures are retained separately.",
+            "scope": "Original Windows-hosted qualification, UID proof and retained lifecycle drill keep their historical methods. The current method differs only in the Dockerfile package builds; hosted run 51694702117 passed all five jobs with it, including eight native scenarios, lifecycle qualification and the browser workflow. Original artifacts and prior failures are retained separately.",
             "browser": "Browser evidence retained separately"
             if browser.exists()
             else "Final browser review pending",

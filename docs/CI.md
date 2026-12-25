@@ -1,5 +1,13 @@
 # Hosted execution and Linux ownership correction
 
+## Refresh for new Nav2 package builds
+
+In December the ROS package index removed the November 9 builds that the Dockerfile named, so the image could no longer be built. Nav2 itself is still release 1.3.14. The Dockerfile now fixes the release and leaves the build date open.
+
+[Run 51694702117](https://github.com/Michaelhoang8/terrain-pilot/actions/runs/51694702117) passed all five jobs on the December 15 builds: eight navigation cases, user cancellation, owner loss, fourteen rejected alterations and the browser workflow. The [run summary](../evidence/ci/51694702117/run.json) lists the exact packages and results, read from the job log. The full files stay on the run page for 14 days and are not copied here.
+
+The earlier method `8529f583d381d98d779d975a5affcbf5b621b5eaa6e3410849915e3f40fc8f3d` is kept as a [source snapshot](../evidence/method-snapshots/8529f583d381d98d779d975a5affcbf5b621b5eaa6e3410849915e3f40fc8f3d/snapshot.json), so the older records still check against the code that produced them.
+
 ## Completed hosted validation
 
 [Run 46342895770](https://github.com/Michaelhoang8/terrain-pilot/actions/runs/46342895770) at `6df0d662d5c0c9fbc56a3bb770bdf02c869dd213` passed all five jobs. The full [original artifact](../evidence/ci/46342895770/actual-navigation-evidence/) contains eight ROS qualification cases, actual user-cancel and hard-owner-loss evidence, fourteen rejected corruption mutations, and the successful Chromium workflow. [Run metadata](../evidence/ci/46342895770/run.json) binds the commit and verified ZIP digest; [the original-file manifest](../evidence/ci/46342895770/manifest.json) hashes all 154 extracted files.

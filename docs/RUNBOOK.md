@@ -17,7 +17,7 @@
 ## Troubleshooting
 
 - Docker missing/unavailable: inspect the run's owner log. Retained review still works. Do not bypass isolation to get a result.
-- Pinned package unavailable: preserve the failed build output and explicitly review/version a new provider configuration; do not silently upgrade.
+- Nav2 release 1.3.14 unavailable: preserve the failed build output and explicitly review/version a new provider configuration; do not silently upgrade.
 - Method drift: restart after code changes. Existing source-bound receipts remain historical; regenerate qualification before calling the new implementation validated.
 - Linux output permission failure: use the current launcher, which passes the calling UID:GID. Do not grant DAC capabilities, run privileged, or make output directories world-writable. The first hosted failure and bounded follow-up are documented in [CI](CI.md).
 - A workspace is already owned: close its actual preview/executor before reopening it. Do not remove active lock files or kill unrelated Docker services.

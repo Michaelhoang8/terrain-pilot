@@ -10,7 +10,7 @@ The pinned `nav2_bringup/package.xml` declares Apache-2.0. The repository LICENS
 
 ## Provider and transforms
 
-The official ROS image digest and four Nav2 package versions are pinned in the [Dockerfile](../container/Dockerfile). Exact local installed versions are retained in [packages.tsv](../container/packages.tsv); each run additionally records its actual image ID/provider version strings. The ROS package index can change independently of the base image; pinned unavailable packages fail the build.
+The official ROS image digest and the Nav2 release (1.3.14) are pinned in the [Dockerfile](../container/Dockerfile). The build date is not pinned, because the ROS package index removes old builds when it publishes new ones. Versions installed for the original local studies are retained in [packages.tsv](../container/packages.tsv); each run also records its own image ID and package versions. If release 1.3.14 is no longer offered, the build fails.
 
 The PGM is decoded without resampling. Occupancy conversion and the row flip follow its original YAML profile. Browser rendering changes only visualization colors. The authorship of the plant, fault schedules, recovery sequence and configuration is explicit in each report and Source view.
 
